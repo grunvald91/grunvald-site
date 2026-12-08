@@ -132,7 +132,7 @@
         <a href="./#project-servgo" class="hero-tile" style="--delay:0s;--tx:-6px"><span class="hero-tile__status"></span><span class="hero-tile__name">ServGo</span><span class="hero-tile__tag">SaaS · бизнес</span></a>
         <a href="./#project-sushef" class="hero-tile" style="--delay:-2.5s;--tx:4px"><span class="hero-tile__status"></span><span class="hero-tile__name">Сушеф</span><span class="hero-tile__tag">AI · кулинария</span></a>
         <a href="./#project-assistant" class="hero-tile hero-tile--cyan" style="--delay:-5s;--tx:-3px"><span class="hero-tile__status"></span><span class="hero-tile__name">AI Assistant</span><span class="hero-tile__tag">Агенты · инструменты</span></a>
-        <a href="./#project-flight" class="hero-tile" style="--delay:-7.5s;--tx:5px"><span class="hero-tile__status"></span><span class="hero-tile__name">Flight Bot</span><span class="hero-tile__tag">Билеты · MCP</span></a>
+        <a href="./#project-flight" class="hero-tile" style="--delay:-7.5s;--tx:5px"><span class="hero-tile__status"></span><span class="hero-tile__name">Flight Bot</span><span class="hero-tile__tag">Поиск и покупка</span></a>
       </div>
 
       <div class="hero-tiles hero-tiles--right">
@@ -433,8 +433,8 @@
             <ul class="case-tags" aria-label="Технологии"><li>Python</li><li>Telegram</li><li>AI</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
           <a href="./#project-flight" class="case-card fade-up tilt-card" aria-label="Flight Bot · Билеты — подробнее о проекте">
-            <span class="case-handle">Telegram · путешествия · MCP</span><h3 class="case-title">Flight Bot · Билеты</h3>
-            <p class="case-desc">Помощник для поиска выгодных билетов и подготовки поездок. Вместо повторного ввода пассажирских данных предусмотрена работа с сохранёнными профилями.</p>
+            <span class="case-handle">Telegram · поиск и покупка билетов · MCP</span><h3 class="case-title">Flight Bot · Билеты</h3>
+            <p class="case-desc">Единый Telegram-бот для поиска и покупки билетов на самолёты, поезда, автобусы и электрички. Найдите подходящий рейс, оформите билет с сохранёнными данными пассажиров и перейдите к оплате.</p>
             <ul class="case-tags" aria-label="Технологии"><li>Python</li><li>Telegram</li><li>MCP</li><li>Aviasales</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
           <a href="./#project-assistant" class="case-card fade-up tilt-card" aria-label="Личный AI-ассистент — подробнее о проекте">
@@ -514,13 +514,13 @@
 
         <section id="project-flight" class="project-detail featured-project" aria-labelledby="detail-flight" tabindex="-1">
           <a class="project-back" href="./#cases">← Все проекты</a>
-          <p class="featured-project__eyebrow">Telegram · путешествия · MCP</p>
+          <p class="featured-project__eyebrow">Telegram · поиск и покупка билетов · MCP</p>
           <h3 id="detail-flight">Flight Bot · Билеты</h3>
-          <p class="featured-project__lead">Помощник для поиска выгодных билетов и подготовки поездок. Вместо повторного ввода пассажирских данных предусмотрена работа с сохранёнными профилями.</p>
+          <p class="featured-project__lead">Единый Telegram-бот для поиска и покупки билетов на самолёты, поезда, автобусы и электрички. Найдите подходящий рейс, оформите билет с сохранёнными данными пассажиров и перейдите к оплате.</p>
           <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>Поиск авиабилетов по датам, направлениям и месяцам, фильтр прямых рейсов, подбор выгодных направлений.</li><li>История маршрутов и мониторинг цен.</li><li>Интеграция Туту MCP для поиска и подготовки оформления билетов; железнодорожные и автобусные сценарии развиваются.</li><li>Пассажирские профили и защищённое хранилище для повторного использования реквизитов; усиление защиты ключей.</li><li>Подтверждение покупки и уведомления о поездках — отдельный развиваемый сценарий. Оплата производится у поставщика билетов.</li></ul>
+          <ul class="project-detail__list"><li>Поиск авиабилетов по датам, направлениям и месяцам, фильтр прямых рейсов, подбор выгодных направлений.</li><li>История маршрутов и мониторинг цен.</li><li>Поиск и покупка билетов на поезда, автобусы и электрички через интеграцию Туту MCP; автоматическая подстановка данных пассажиров при оформлении и получение ссылки на оплату.</li><li>Пассажирские профили и защищённое хранилище для повторного использования реквизитов; усиление защиты ключей.</li><li>Подтверждение покупки и уведомления о поездках. Оплата производится на стороне поставщика билетов.</li></ul>
           <h4>Технологии</h4><p class="project-detail__stack">Python · Telegram · MCP · Aviasales · Туту</p>
-          <p class="featured-project__note">Публичный сценарий оформления зависит от доступности поставщиков; сохранение профиля не означает автоматической покупки.</p>
+          <p class="featured-project__note">Покупка оформляется через подключённых поставщиков: пользователь проверяет данные и оплачивает билет по ссылке. Доступность рейсов зависит от поставщика.</p>
           <div class="featured-project__actions"><a href="https://t.me/a_ticketbot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть бота <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
         </section>
 
