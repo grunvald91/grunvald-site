@@ -35,6 +35,16 @@
     .project-title-link:focus-visible,.project-back:focus-visible{outline:2px solid #b8a2ff;outline-offset:4px}
     .portfolio-archive__body a{color:inherit;text-decoration:underline;text-underline-offset:3px}
     @media(max-width:600px){.project-detail:target{scroll-margin-top:82px;margin-top:20px}}
+    .project-promise{font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:650;color:#b8a2ff;margin:8px 0 16px;line-height:1.45}
+    .project-audience{margin:18px 0;line-height:1.65;color:inherit}
+    .project-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 22px}
+    .project-benefit{min-width:0;height:auto;padding:17px}
+    .project-benefit strong{display:block;font-size:1rem;line-height:1.45;margin-bottom:8px}
+    .project-benefit span{display:block;font-size:.92rem;line-height:1.65}
+    .project-value{padding:18px 20px;margin:24px 0;border-left:3px solid #8b5cf6;background:rgba(124,58,237,.08);border-radius:0 12px 12px 0}
+    .project-value h4{margin:0 0 8px}
+    .project-value p{line-height:1.7;margin:0}
+    @media(max-width:680px){.project-benefits{grid-template-columns:minmax(0,1fr)}.project-benefit{padding:14px}.project-value{padding:14px 16px}}
     @media print{.project-detail:not(:target){display:block}}
   </style>
 </head>
@@ -372,16 +382,16 @@
         <div class="section-header">
           <p class="section-label">Портфолио · 2026</p>
           <h2 id="cases-heading" class="section-title">Мои продукты и разработки</h2>
-          <p class="portfolio-intro">От собственных SaaS-продуктов до специализированных ботов. Часть модулей развивается; исходный код и интерфейсы не всегда означают публичный запуск.</p>
+          <p class="portfolio-intro">Создаю продукты, которые решают реальные задачи: помогают бизнесу работать, людям путешествовать, готовить, общаться и автоматизировать повседневные процессы. Откройте любой проект, чтобы увидеть его возможности, преимущества и технологическую основу.</p>
         </div>
 
         <article class="featured-project fade-up" aria-labelledby="servgo-heading">
           <div class="featured-project__header">
-            <span class="featured-project__eyebrow">Флагманский проект · единая SaaS-платформа в развитии</span>
+            <span class="featured-project__eyebrow">Флагманский продукт · бизнес в одной цифровой среде</span>
             <span class="featured-project__mark" aria-hidden="true">SG</span>
           </div>
           <h3 id="servgo-heading"><a class="project-title-link" href="./#project-servgo">ServGo <span>— цифровая платформа управления сервисным бизнесом</span></a></h3>
-          <p class="featured-project__lead">ServGo объединяет клиентский путь и рабочие инструменты владельца компании в одной экосистеме. Это не отдельный Telegram-бот для записи: платформа проектируется для управления расписанием, клиентской базой, персоналом, коммуникациями и ростом бизнеса. Разные модули находятся на разных этапах разработки и проверки.</p>
+          <p class="featured-project__lead">Освободите время для развития бизнеса, вместо того чтобы вручную согласовывать записи, вести разрозненные таблицы и каждый день придумывать контент. ServGo объединяет работу с клиентами, сотрудниками и продвижением в единой цифровой среде.</p>
           <div class="featured-modules" aria-label="Направления единой платформы ServGo">
             <div class="featured-module"><strong>Запись и CRM</strong><span>BookingBot: услуги, специалисты, свободные окна, онлайн-запись, напоминания, личный кабинет и история клиентов.</span></div>
             <div class="featured-module"><strong>Студия · AI Growth OS</strong><span>Единое пространство работы с ИИ: контент-планы, посты, статьи, изображения, видео, анализ конкурентов и согласование публикаций.</span></div>
@@ -390,7 +400,7 @@
             <div class="featured-module"><strong>SEO и привлечение</strong><span>Подбор тем, подготовка и проверка статей, редакционный блог с поддержкой обложек и публикацией материалов.</span></div>
             <div class="featured-module"><strong>AI-помощник владельца</strong><span>Развиваемые функции аналитики, ежедневных сводок, голосового интерфейса и помощи в операционных задачах.</span></div>
           </div>
-          <p class="featured-project__note">BookingBot, Студия (AI Growth OS), Смена, Mail и SEO — направления одной платформы ServGo, а не отдельные самостоятельные продукты в этом портфолио.</p>
+          <p class="featured-project__note">Онлайн-запись, управление командой и продвижение — части единой экосистемы ServGo. Модули внедряются поэтапно.</p>
           <div class="featured-project__actions">
             <a href="./#project-servgo" class="btn btn-primary">Подробнее о ServGo →</a><a href="https://servgo.ru" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Сайт ServGo ↗</a>
             <a href="#contact" class="btn btn-ghost">Обсудить разработку</a>
@@ -402,7 +412,7 @@
           <div class="vpn-project__content">
             <p class="vpn-project__eyebrow">Собственный продукт · VPN / Smart DNS / Telegram-прокси</p>
             <h3 id="mnebyvpn-heading"><a class="project-title-link" href="./#project-mnebyvpn">Мне бы <span>VPN</span></a></h3>
-            <p class="vpn-project__lead">Сервис с тремя способами подключения: VPN, собственный Smart DNS и Telegram-прокси. Веб-кабинет и Telegram-бот объединяют управление доступом и региональными профилями.</p>
+            <p class="vpn-project__lead">VPN, собственный Smart DNS и Telegram-прокси. Выбирайте подходящий способ подключения и управляйте доступом через сайт или Telegram.</p>
             <ul class="vpn-project__features" aria-label="Компоненты проекта">
               <li>VPN-подключения</li>
               <li>Smart DNS · региональные профили</li><li>Telegram-прокси</li>
@@ -424,47 +434,47 @@
 
         <div class="portfolio-subheading">
           <h3>Другие проекты</h3>
-          <p>Нажмите на карточку, чтобы узнать назначение, возможности, технологии и перейти к сервису, если он доступен.</p>
+          <p>Посмотрите, какие задачи решают продукты GrunvaldLab, как они устроены и чем могут быть полезны вам или вашему бизнесу.</p>
         </div>
         <div class="cases-grid">
           <a href="./#project-sushef" class="case-card fade-up tilt-card" aria-label="Сушеф — подробнее о проекте">
-            <span class="case-handle">Telegram · кулинарный AI-помощник</span><h3 class="case-title">Сушеф</h3>
-            <p class="case-desc">Помощник для домашней кухни, который предлагает блюда из имеющихся продуктов и сопровождает процесс приготовления.</p>
-            <ul class="case-tags" aria-label="Технологии"><li>Python</li><li>Telegram</li><li>AI</li></ul><span class="case-arrow" aria-hidden="true">→</span>
+            <span class="case-handle">Персональный ИИ · экспертная кулинария</span><h3 class="case-title">Сушеф</h3>
+            <p class="case-desc">Персонализированный кулинарный ИИ с экспертной базой знаний. Рецепты под ваши продукты, вкусы и бюджет, пошаговая готовка, меню, покупки и секреты профессиональной кухни.</p>
+            <ul class="case-tags" aria-label="Возможности"><li>Память</li><li>Кухни мира</li><li>Пошаговая готовка</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
           <a href="./#project-flight" class="case-card fade-up tilt-card" aria-label="Flight Bot · Билеты — подробнее о проекте">
             <span class="case-handle">Telegram · поиск и покупка билетов · MCP</span><h3 class="case-title">Flight Bot · Билеты</h3>
-            <p class="case-desc">Единый Telegram-бот для поиска и покупки билетов на самолёты, поезда, автобусы и электрички. Найдите подходящий рейс, оформите билет с сохранёнными данными пассажиров и перейдите к оплате.</p>
+            <p class="case-desc">Поиск и покупка билетов на самолёты, поезда, автобусы и электрички. Сохраните данные пассажиров один раз, найдите выгодный вариант и переходите к оплате.</p>
             <ul class="case-tags" aria-label="Технологии"><li>Python</li><li>Telegram</li><li>MCP</li><li>Aviasales</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
           <a href="./#project-assistant" class="case-card fade-up tilt-card" aria-label="Личный AI-ассистент — подробнее о проекте">
             <span class="case-handle">Telegram · AI-агенты</span><h3 class="case-title">Личный AI-ассистент</h3>
-            <p class="case-desc">Универсальный помощник для работы, программирования и повседневных задач прямо в Telegram.</p>
+            <p class="case-desc">Многомодельный AI-ассистент с долговременной памятью, анализом документов, созданием контента и инструментами разработки GitHub прямо в Telegram.</p>
             <ul class="case-tags" aria-label="Технологии"><li>Telegram Serverless</li><li>AI API</li><li>GitHub</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
           <a href="./#project-band" class="case-card fade-up tilt-card" aria-label="BandSongbook — подробнее о проекте">
             <span class="case-handle">Android · приложение для музыкантов</span><h3 class="case-title">BandSongbook</h3>
-            <p class="case-desc">Песенник и рабочий инструмент музыкальной команды: репертуар, аккорды и подготовка сет-листов.</p>
+            <p class="case-desc">Цифровой песенник для музыкантов и команд: тексты, аккорды, транспонирование, автопрокрутка, аудио и сет-листы в Android-приложении.</p>
             <ul class="case-tags" aria-label="Технологии"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>WorkManager</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
           <a href="./#project-sochi" class="case-card fade-up tilt-card" aria-label="Гид по Сочи — подробнее о проекте">
             <span class="case-handle">AI · городской гид · архив</span><h3 class="case-title">Гид по Сочи</h3>
-            <p class="case-desc">Разработка городского помощника в Telegram для поиска интересных мест и ответов на вопросы о Сочи.</p>
+            <p class="case-desc">AI-гид по Сочи: подбор интересных мест и ответы на вопросы о городе с использованием тематической базы знаний.</p>
             <ul class="case-tags" aria-label="Технологии"><li>Telegram</li><li>RAG</li><li>FastAPI</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
           <a href="./#project-psychologist" class="case-card fade-up tilt-card" aria-label="Психолог в кармане — подробнее о проекте">
             <span class="case-handle">AI · диалоговый сервис · архив</span><h3 class="case-title">Психолог в кармане</h3>
-            <p class="case-desc">Разработка диалогового помощника для психологической саморефлексии.</p>
+            <p class="case-desc">Архивная разработка специализированного AI-собеседника с тематической базой знаний и контекстом диалога.</p>
             <ul class="case-tags" aria-label="Технологии"><li>AI</li><li>RAG</li><li>FastAPI</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
           <a href="./#project-filedrop" class="case-card fade-up tilt-card" aria-label="FileDrop — подробнее о проекте">
             <span class="case-handle">Android / Windows · передача файлов</span><h3 class="case-title">FileDrop</h3>
-            <p class="case-desc">Кроссплатформенное приложение для прямой передачи файлов между устройствами в локальной сети.</p>
+            <p class="case-desc">FileDrop — передача файлов между Android и Windows по локальной сети, без обязательной загрузки в облачное хранилище.</p>
             <ul class="case-tags" aria-label="Технологии"><li>Flutter</li><li>Dart</li><li>Kotlin</li><li>Windows</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
           <a href="./#project-eunoia" class="case-card fade-up tilt-card" aria-label="EUNOIA — подробнее о проекте">
             <span class="case-handle">Web · RAG · MVP</span><h3 class="case-title">EUNOIA</h3>
-            <p class="case-desc">Русскоязычный веб-сервис для саморефлексии взрослых с ответами на основе загруженных материалов.</p>
+            <p class="case-desc">EUNOIA — русскоязычный AI-сервис для саморефлексии взрослых с RAG-библиотекой, проверками ответов и отдельными сценариями безопасности.</p>
             <ul class="case-tags" aria-label="Технологии"><li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li><li>Qdrant</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
         </div>
@@ -480,81 +490,136 @@
           <a class="project-back" href="./#cases">← Все проекты</a>
           <p class="featured-project__eyebrow">SaaS · автоматизация бизнеса</p>
           <h3 id="detail-servgo">ServGo</h3>
-          <p class="featured-project__lead">Единая платформа для сервисных компаний: от первого обращения клиента до записи, работы сотрудников и продвижения.</p>
-          <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>BookingBot: онлайн-запись, каталог услуг, расписания специалистов, напоминания, клиентская база и кабинет администратора.</li><li>Студия: подготовка контента, статей, изображений и видео; AI-проверка материалов и управление задачами.</li><li>Смена: учёт рабочего времени, QR-подтверждение и селфи, отчёты и расчёт начислений.</li><li>Mail и SEO: инструменты рассылок, работы с клиентской базой и редакционный процесс публикации статей; поддержка обложек.</li><li>Веб-приложение с PWA-интерфейсом; голосовое управление и интеграции с ИИ продолжают развиваться.</li></ul>
+          <p class="project-promise">Ваш бизнес — в одной системе</p>
+          <p class="featured-project__lead">Освободите время для развития бизнеса, вместо того чтобы вручную согласовывать записи, вести разрозненные таблицы и каждый день придумывать контент. ServGo объединяет работу с клиентами, сотрудниками и продвижением в единой цифровой среде.</p>
+          <p class="project-audience"><strong>Для кого:</strong> Для салонов, частных специалистов, студий, автосервисов, аренды помещений и других компаний, работающих по записи.</p>
+          <h4>Что даёт продукт</h4>
+          <div class="project-benefits"><div class="featured-module project-benefit"><strong>Клиенты записываются сами</strong><span>BookingBot: каталог услуг, специалисты, свободные окна, запись онлайн, напоминания, история клиентов и кабинет управления. Клиенту проще записаться, администратору — управлять загрузкой.</span></div>
+            <div class="featured-module project-benefit"><strong>Единая клиентская база</strong><span>Контакты, история визитов и коммуникации помогают владельцу понимать, кто приходит и с кем стоит возобновить общение.</span></div>
+            <div class="featured-module project-benefit"><strong>Сотрудники и рабочие смены</strong><span>QR-подтверждение, селфи при приходе и уходе, графики, история смен, причины отклонений и расчёт начислений в модуле «Смена».</span></div>
+            <div class="featured-module project-benefit"><strong>Собственная AI-студия</strong><span>Контент-планы, тексты, изображения, видео и сценарии; управление заданиями и согласование материалов вместо работы в нескольких отдельных AI-сервисах.</span></div>
+            <div class="featured-module project-benefit"><strong>SEO и редакционный процесс</strong><span>Подбор тем по поисковому намерению, подготовка статей, проверка фактов, редакционный блог и поддержка генерируемых обложек.</span></div>
+            <div class="featured-module project-benefit"><strong>Mail и повторные обращения</strong><span>Инструменты почты, сегментации и подготовки рассылок помогают выстраивать регулярную коммуникацию с клиентами.</span></div>
+            <div class="featured-module project-benefit"><strong>Удобный доступ</strong><span>Веб-интерфейс с PWA и Telegram-сценарии. Голосовое управление и AI-помощник владельца развиваются.</span></div></div>
+          <div class="project-value"><h4>В чём ценность</h4><p>Не очередной бот для записи, а модульная платформа: можно развивать цифровые процессы компании вокруг общей экосистемы, а не собирать их заново из несвязанных инструментов.</p></div>
           <h4>Технологии</h4><p class="project-detail__stack">Python · FastAPI · PostgreSQL · Telegram · PWA · AI</p>
           <p class="featured-project__note">Модули находятся на разных этапах внедрения; доступность конкретной функции зависит от конфигурации.</p>
-          <div class="featured-project__actions"><a href="https://servgo.ru" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Сайт ServGo <span aria-hidden="true">↗</span></a><a href="https://servgo.ru/studio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть студию <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+          <div class="featured-project__actions"><a href="https://servgo.ru" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Посмотреть ServGo <span aria-hidden="true">↗</span></a><a href="https://servgo.ru/studio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть студию <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
         </section>
 
         <section id="project-mnebyvpn" class="project-detail featured-project" aria-labelledby="detail-mnebyvpn" tabindex="-1">
           <a class="project-back" href="./#cases">← Все проекты</a>
           <p class="featured-project__eyebrow">Сетевой сервис · три способа подключения</p>
           <h3 id="detail-mnebyvpn">Мне бы VPN / MNEBYDNS</h3>
-          <p class="featured-project__lead">VPN, собственный Smart DNS и Telegram-прокси в единой продуктовой экосистеме. Подписки и региональные профили управляются через веб-кабинет и Telegram.</p>
-          <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>VPN: региональные профили и поддержка совместимых клиентских приложений.</li><li>Smart DNS: выборочная маршрутизация поддерживаемых сервисов через DNS-over-TLS; это не полноценный VPN и не шифрует весь трафик.</li><li>Telegram-прокси — отдельный способ подключения к Telegram.</li><li>В коде предусмотрены выдача профилей, учёт доступа, пробный период и управление общей квотой региональных DNS-профилей.</li></ul>
+          <p class="project-promise">Свободный интернет — три способа подключения</p>
+          <p class="featured-project__lead">Не нужно подбирать отдельный сервис для каждой задачи. «Мне бы VPN» объединяет VPN, собственный Smart DNS и Telegram-прокси: выбирайте способ подключения под свои устройства, привычки и доступные сети.</p>
+          <p class="project-audience"><strong>Для кого:</strong> Для тех, кто пользуется зарубежными онлайн-сервисами, работает с международными инструментами и хочет управлять подключением без лишней сложности.</p>
+          <h4>Что даёт продукт</h4>
+          <div class="project-benefits"><div class="featured-module project-benefit"><strong>VPN — для общего подключения</strong><span>Региональные конфигурации для совместимых клиентских приложений. Можно выбирать подходящий профиль.</span></div>
+            <div class="featured-module project-benefit"><strong>Smart DNS — для поддерживаемых сервисов</strong><span>Собственная технология выборочной маршрутизации с Private DNS (DoT). Обычный трафик не требуется отправлять через полноценный VPN; Smart DNS не заменяет VPN и не шифрует весь трафик.</span></div>
+            <div class="featured-module project-benefit"><strong>Telegram-прокси</strong><span>Отдельный вариант подключения непосредственно в Telegram.</span></div>
+            <div class="featured-module project-benefit"><strong>Единый личный кабинет</strong><span>Управление доступом, подписками и профилями через сайт и Telegram-бота; без необходимости разбираться во внутренней архитектуре сервиса.</span></div>
+            <div class="featured-module project-benefit"><strong>Региональные профили</strong><span>Для Smart DNS предусмотрены раздельные региональные конфигурации с общим учётом квоты. В коде поддерживаются выдача и обновление доступа и пробный период.</span></div></div>
+          <div class="project-value"><h4>В чём ценность</h4><p>Три разных технологии в одном продукте — можно выбрать инструмент под задачу, а не менять свои привычки под один способ подключения.</p></div>
           <h4>Технологии</h4><p class="project-detail__stack">TypeScript · PostgreSQL · Xray · AmneziaWG · DoT</p>
           <p class="featured-project__note">Развиваемый сервис. Доступность узлов и подключений зависит от сети, страны и клиента.</p>
-          <div class="featured-project__actions"><a href="https://mnebyvpn.site" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Сайт проекта <span aria-hidden="true">↗</span></a><a href="https://t.me/MnebyVPN_bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Telegram-бот <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+          <div class="featured-project__actions"><a href="https://mnebyvpn.site" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Выбрать способ подключения <span aria-hidden="true">↗</span></a><a href="https://t.me/MnebyVPN_bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Telegram-бот <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
         </section>
 
         <section id="project-sushef" class="project-detail featured-project" aria-labelledby="detail-sushef" tabindex="-1">
           <a class="project-back" href="./#cases">← Все проекты</a>
-          <p class="featured-project__eyebrow">Telegram · кулинарный AI-помощник</p>
+          <p class="featured-project__eyebrow">Персональный ИИ · экспертная кулинария · Telegram</p>
           <h3 id="detail-sushef">Сушеф</h3>
-          <p class="featured-project__lead">Помощник для домашней кухни, который предлагает блюда из имеющихся продуктов и сопровождает процесс приготовления.</p>
-          <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>Структурированные рецепты с ингредиентами, порциями и пошаговой готовкой.</li><li>Таймеры, сохранение прогресса приготовления и восстановление после перезапуска.</li><li>Меню на неделю, история рецептов, избранное и личная кулинарная книга.</li><li>Учёт вкусов, исключений, аллергенов и оценок блюд; помощь с исправлением неудачных блюд.</li><li>Сценарии общения в личных и групповых чатах; предусмотрены управление данными и поддержка.</li></ul>
+          <p class="project-promise">Личный шеф, который знает ваши вкусы</p>
+          <p class="featured-project__lead">Представьте, что у вас на кухне всегда есть личный су-шеф, которому можно задать любой кулинарный вопрос. Он знает, что вы любите, какие продукты есть дома, сколько времени вы готовы потратить и какой у вас опыт. Сушеф помогает не только выбрать рецепт, но и приготовить блюдо, разобраться в сложной технике и научиться готовить увереннее.</p>
+          <p class="project-audience"><strong>Для кого:</strong> Для начинающих и опытных домашних кулинаров, семей, любителей кухонь мира и тех, кто интересуется профессиональными техниками и ферментацией.</p>
+          <h4>Что даёт продукт</h4>
+          <div class="project-benefits"><div class="featured-module project-benefit"><strong>Персонализированный ИИ, а не универсальный чат</strong><span>Профиль из 11 параметров: аллергены, исключения, любимые продукты, оборудование, порции, кухни, острота, текстуры, бюджет, время и опыт. Четыре стиля общения, возможность смешивать их, обращение на «ты» или «вы». Оценки блюд и подтверждённые заметки помогают учитывать ваши предпочтения.</span></div>
+            <div class="featured-module project-benefit"><strong>Экспертная кулинарная база знаний</strong><span>Каталог 12 национальных кухонь и 23 карточек блюд, 8 справочных карт профессиональных техник, технологические карты и материалы по пищевой науке. В справочных материалах указываются источники и даты сверки. ИИ объясняет, почему работает конкретный приём и как добиться нужной текстуры, вкуса или аромата.</span></div>
+            <div class="featured-module project-benefit"><strong>Что приготовить из того, что уже есть</strong><span>Укажите продукты или используйте сохранённые запасы. Сушеф подбирает идеи под ваш бюджет, время, ограничения и количество порций — от быстрого ужина до нового блюда для гостей.</span></div>
+            <div class="featured-module project-benefit"><strong>Готовим вместе — от первого шага до подачи</strong><span>Рецепт превращается в структурированную карточку с количеством ингредиентов, временем, порциями и этапами. Пошаговый режим запоминает прогресс, позволяет вернуться назад и объясняет секреты каждого шага. До пяти параллельных таймеров с уведомлениями в Telegram.</span></div>
+            <div class="featured-module project-benefit"><strong>Спасение блюда и развитие мастерства</strong><span>Пересолили суп, пересушили мясо или не получилась эмульсия? Спросите шефа, как исправить результат, если это безопасно. Изучайте реакцию Майяра, работу с белками, клейковиной, карамелью и другими техниками.</span></div>
+            <div class="featured-module project-benefit"><strong>Меню и покупки без ежедневных раздумий</strong><span>Планируйте меню на неделю, открывайте рецепты каждого приёма пищи, ведите домашние запасы и получайте список недостающих продуктов. Предусмотрены семейные и экономные сценарии.</span></div>
+            <div class="featured-module project-benefit"><strong>Личная кулинарная книга</strong><span>История приготовленных и сгенерированных рецептов, избранное и сохранённые карточки. Кулинарная память сохраняет подтверждённые вами советы и наблюдения. При изменении ограничений старые рецепты можно адаптировать.</span></div>
+            <div class="featured-module project-benefit"><strong>Ферментация и пищевая наука</strong><span>Библиотека проверенных протоколов для квашеной капусты, огурцов, йогурта и закваски; журнал партий с температурой, pH и заметками. Научные справки помогают понимать процессы, а не экспериментировать вслепую.</span></div>
+            <div class="featured-module project-benefit"><strong>Помощник прямо в Telegram</strong><span>Карточки рецептов, удобные кнопки, общение в личном чате, возможность делиться рецептами и задавать вопросы в других чатах при подключении соответствующих режимов. Поддержка, подписка Telegram Stars и управление своими данными.</span></div></div>
+          <div class="project-value"><h4>В чём ценность</h4><p>В отличие от обычного запроса к языковой модели, Сушеф объединяет специализированные знания, персональный профиль, постоянную кулинарную память и практические инструменты готовки в одном продукте. Он не просто отвечает на вопрос — сопровождает вас на кухне.</p></div>
           <h4>Технологии</h4><p class="project-detail__stack">Python · Telegram · AI</p>
-          <p class="featured-project__note">Разработанные возможности описаны в документации проекта; бот не заменяет проверку пищевой безопасности.</p>
-          <div class="featured-project__actions"><a href="https://t.me/MySushef_bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть бота <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+          <p class="featured-project__note">Кулинарные рекомендации не гарантируют безопасность блюда. Справочные технологические карты не являются утверждёнными ресторанными ТТК; режимы Telegram зависят от конфигурации.</p>
+          <div class="featured-project__actions"><a href="https://t.me/MySushef_bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Познакомиться со своим Сушефом <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
         </section>
 
         <section id="project-flight" class="project-detail featured-project" aria-labelledby="detail-flight" tabindex="-1">
           <a class="project-back" href="./#cases">← Все проекты</a>
-          <p class="featured-project__eyebrow">Telegram · поиск и покупка билетов · MCP</p>
+          <p class="featured-project__eyebrow">Путешествия · поиск и покупка · MCP</p>
           <h3 id="detail-flight">Flight Bot · Билеты</h3>
-          <p class="featured-project__lead">Единый Telegram-бот для поиска и покупки билетов на самолёты, поезда, автобусы и электрички. Найдите подходящий рейс, оформите билет с сохранёнными данными пассажиров и перейдите к оплате.</p>
-          <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>Поиск авиабилетов по датам, направлениям и месяцам, фильтр прямых рейсов, подбор выгодных направлений.</li><li>История маршрутов и мониторинг цен.</li><li>Поиск и покупка билетов на поезда, автобусы и электрички через интеграцию Туту MCP; автоматическая подстановка данных пассажиров при оформлении и получение ссылки на оплату.</li><li>Пассажирские профили и защищённое хранилище для повторного использования реквизитов; усиление защиты ключей.</li><li>Подтверждение покупки и уведомления о поездках. Оплата производится на стороне поставщика билетов.</li></ul>
+          <p class="project-promise">Все билеты — в одном диалоге</p>
+          <p class="featured-project__lead">Путешествуйте без десятков вкладок, повторного заполнения анкет и постоянной проверки цен. Flight Bot помогает найти и купить билеты на самолёты, поезда, автобусы и электрички прямо из Telegram: от идеи поездки до ссылки на оплату.</p>
+          <p class="project-audience"><strong>Для кого:</strong> Для путешественников, семей, людей, которые регулярно ездят между городами, и тех, кто ищет выгодные направления.</p>
+          <h4>Что даёт продукт</h4>
+          <div class="project-benefits"><div class="featured-module project-benefit"><strong>Четыре вида транспорта</strong><span>Поиск и покупка авиабилетов, железнодорожных билетов, автобусов и электричек через подключённых поставщиков.</span></div>
+            <div class="featured-module project-benefit"><strong>Гибкий поиск</strong><span>Знаете направление — подберите даты. Не определились с поездкой — изучите выгодные направления и цены по месяцам. Для авиарейсов предусмотрен фильтр прямых перелётов.</span></div>
+            <div class="featured-module project-benefit"><strong>Оформление через Туту MCP</strong><span>Подготовка заказа и подстановка пассажирских данных для поддерживаемых железнодорожных и автобусных сценариев; переход к оплате по готовой ссылке.</span></div>
+            <div class="featured-module project-benefit"><strong>Профили для всей семьи</strong><span>Храните данные нескольких пассажиров в защищённом хранилище, чтобы не перепечатывать реквизиты при каждом оформлении. Вы сами проверяете данные перед оплатой.</span></div>
+            <div class="featured-module project-benefit"><strong>Мониторинг цен и история</strong><span>Возвращайтесь к предыдущим маршрутам и следите за изменениями стоимости интересующих билетов.</span></div>
+            <div class="featured-module project-benefit"><strong>Поездки под контролем</strong><span>Предусмотрены подтверждение факта покупки и уведомления о поездках.</span></div></div>
+          <div class="project-value"><h4>В чём ценность</h4><p>Главная ценность — не просто найти билет, а сократить путь до покупки: выбрать подходящий вариант, использовать сохранённые данные пассажиров, проверить заказ и оплатить.</p></div>
           <h4>Технологии</h4><p class="project-detail__stack">Python · Telegram · MCP · Aviasales · Туту</p>
           <p class="featured-project__note">Покупка оформляется через подключённых поставщиков: пользователь проверяет данные и оплачивает билет по ссылке. Доступность рейсов зависит от поставщика.</p>
-          <div class="featured-project__actions"><a href="https://t.me/a_ticketbot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть бота <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+          <div class="featured-project__actions"><a href="https://t.me/a_ticketbot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Найти и купить билет <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
         </section>
 
         <section id="project-assistant" class="project-detail featured-project" aria-labelledby="detail-assistant" tabindex="-1">
           <a class="project-back" href="./#cases">← Все проекты</a>
-          <p class="featured-project__eyebrow">Telegram · AI-агенты</p>
+          <p class="featured-project__eyebrow">Персональный ИИ · память · инструменты</p>
           <h3 id="detail-assistant">Личный AI-ассистент</h3>
-          <p class="featured-project__lead">Универсальный помощник для работы, программирования и повседневных задач прямо в Telegram.</p>
-          <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>Диалог с потоковым отображением ответа и возможностью остановить генерацию.</li><li>Выбор модели для конкретного чата и настройка глубины размышлений.</li><li>Интеграции с ClaudeHub и NVIDIA NIM; инструменты для задач разработки и GitHub.</li><li>Serverless-архитектура Telegram без отдельного постоянно работающего сервера бота.</li></ul>
+          <p class="project-promise">Персональный ИИ для работы и жизни</p>
+          <p class="featured-project__lead">Один диалог вместо нескольких AI-сервисов и ручного переключения между инструментами. Личный AI-ассистент помогает разобраться в вопросе, подготовить материал, проанализировать документ или выполнить задачу по разработке — с сохранением контекста и контролем действий владельцем.</p>
+          <p class="project-audience"><strong>Для кого:</strong> Для предпринимателей, разработчиков, авторов каналов и пользователей, которым нужен персональный рабочий помощник.</p>
+          <h4>Что даёт продукт</h4>
+          <div class="project-benefits"><div class="featured-module project-benefit"><strong>Выбор интеллекта под задачу</strong><span>Каталог моделей ClaudeHub и NVIDIA NIM, настройка глубины размышлений и модели отдельно для чата. Потоковый ответ и возможность остановить генерацию.</span></div>
+            <div class="featured-module project-benefit"><strong>Четырёхуровневая память</strong><span>Последние сообщения, сводки старого диалога, подтверждённые факты и стили каналов помогают продолжать работу без повторного объяснения контекста.</span></div>
+            <div class="featured-module project-benefit"><strong>Работа с документами</strong><span>Предусмотрена обработка фотографий, PDF, Word, Excel, презентаций, текста и кода с учётом возможностей модели.</span></div>
+            <div class="featured-module project-benefit"><strong>Разработка из Telegram</strong><span>Чтение репозиториев GitHub, подготовка изменений, предпросмотр, ветки и Pull Request; запуск и диагностика доступных GitHub Actions с подтверждением.</span></div>
+            <div class="featured-module project-benefit"><strong>Контент и коммуникации</strong><span>Черновики постов для каналов с учётом их стиля, ответы для групп и Telegram Business с настройкой режима подтверждения.</span></div>
+            <div class="featured-module project-benefit"><strong>Контроль и архитектура</strong><span>Лимиты, учёт расходов, экспорт данных, журнал действий и Serverless-архитектура Telegram.</span></div></div>
+          <div class="project-value"><h4>В чём ценность</h4><p>Это не только интерфейс к модели: память, контент и интеграции с инструментами превращают диалог в рабочее пространство владельца.</p></div>
           <h4>Технологии</h4><p class="project-detail__stack">Telegram Serverless · AI API · GitHub</p>
-          <p class="featured-project__note">Сценарии и доступность моделей зависят от подключённых провайдеров.</p>
-          <div class="featured-project__actions"><a href="https://t.me/mypersonalcc_bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть бота <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+          <p class="featured-project__note">Текущая конфигурация предназначена для владельца; доступ для других пользователей и отдельные возможности зависят от настроек. Возможна разработка аналогичного ассистента под ваши задачи.</p>
+          <div class="featured-project__actions"><a href="https://t.me/mypersonalcc_bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть личного ассистента <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
         </section>
 
         <section id="project-band" class="project-detail featured-project" aria-labelledby="detail-band" tabindex="-1">
           <a class="project-back" href="./#cases">← Все проекты</a>
-          <p class="featured-project__eyebrow">Android · приложение для музыкантов</p>
+          <p class="featured-project__eyebrow">Музыка · Android · совместная работа</p>
           <h3 id="detail-band">BandSongbook</h3>
-          <p class="featured-project__lead">Песенник и рабочий инструмент музыкальной команды: репертуар, аккорды и подготовка сет-листов.</p>
-          <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>Библиотека текстов и аккордов в формате, близком к ChordPro.</li><li>Транспонирование, автопрокрутка с настройкой скорости и аудиовложения.</li><li>Создание и упорядочивание сет-листов для мероприятий.</li><li>Основа групповой синхронизации, фоновое обновление, разрешение конфликтов и JSON-резервные копии.</li></ul>
+          <p class="project-promise">Весь репертуар — под рукой</p>
+          <p class="featured-project__lead">Забудьте о поиске нужного листа с аккордами во время репетиции. BandSongbook собирает репертуар, аранжировки и программы выступлений в одном приложении, чтобы музыканты могли сосредоточиться на исполнении.</p>
+          <p class="project-audience"><strong>Для кого:</strong> Для групп, команд прославления, вокалистов и инструменталистов.</p>
+          <h4>Что даёт продукт</h4>
+          <div class="project-benefits"><div class="featured-module project-benefit"><strong>Единая библиотека</strong><span>Тексты и аккорды в формате, близком к ChordPro; создание и редактирование песен.</span></div>
+            <div class="featured-module project-benefit"><strong>Удобно играть</strong><span>Транспонирование по полутонам, автоматическая прокрутка с настройкой скорости и аудиовложения.</span></div>
+            <div class="featured-module project-benefit"><strong>Подготовка выступлений</strong><span>Сет-листы с названиями мероприятий, добавлением и изменением порядка песен.</span></div>
+            <div class="featured-module project-benefit"><strong>Работа в команде</strong><span>Основа групповой синхронизации, фоновое обновление, разрешение конфликтов по версии записи, просмотр состояния синхронизации.</span></div>
+            <div class="featured-module project-benefit"><strong>Сохранность репертуара</strong><span>Локальное хранение и импорт/экспорт резервных копий JSON.</span></div></div>
+          <div class="project-value"><h4>В чём ценность</h4><p>Репертуар — это не просто папка файлов, а организованная рабочая библиотека для подготовки и исполнения музыки.</p></div>
           <h4>Технологии</h4><p class="project-detail__stack">Kotlin · Jetpack Compose · Room · WorkManager · Media3</p>
           <p class="featured-project__note">Исходный код MVP доступен; публичная установка готового приложения не заявлена.</p>
-          <div class="featured-project__actions"><a href="https://github.com/grunvald91/BandSongbook" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Исходный код на GitHub <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+          <div class="featured-project__actions"><a href="https://github.com/grunvald91/BandSongbook" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Посмотреть исходный код <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
         </section>
 
         <section id="project-sochi" class="project-detail featured-project" aria-labelledby="detail-sochi" tabindex="-1">
           <a class="project-back" href="./#cases">← Все проекты</a>
           <p class="featured-project__eyebrow">AI · городской гид · архив</p>
           <h3 id="detail-sochi">Гид по Сочи</h3>
-          <p class="featured-project__lead">Разработка городского помощника в Telegram для поиска интересных мест и ответов на вопросы о Сочи.</p>
-          <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>Подбор мест и тематические ответы.</li><li>Поиск по базе знаний и работа с контекстом диалога.</li></ul>
+          <p class="project-promise">Городской гид в формате диалога</p>
+          <p class="featured-project__lead">Вместо просмотра множества справочников — разговор с городским помощником. Проект демонстрирует подход к созданию специализированного AI-гида, который учитывает контекст вопроса и работает с тематическими материалами.</p>
+          <p class="project-audience"><strong>Для кого:</strong> Для туристических проектов, городских сервисов и локального бизнеса.</p>
+          <h4>Что даёт продукт</h4>
+          <div class="project-benefits"><div class="featured-module project-benefit"><strong>Подбор мест</strong><span>Рекомендации и ответы на тематические вопросы о городе.</span></div>
+            <div class="featured-module project-benefit"><strong>Диалог вместо сложного поиска</strong><span>Контекст общения помогает уточнять запросы и продолжать обсуждение.</span></div>
+            <div class="featured-module project-benefit"><strong>Предметная база знаний</strong><span>RAG-подход позволяет подключать тематические материалы к генерации ответа.</span></div></div>
+          <div class="project-value"><h4>В чём ценность</h4><p>Пример того, как локальную экспертизу можно превратить в удобный консультационный сервис внутри мессенджера.</p></div>
           <h4>Технологии</h4><p class="project-detail__stack">Telegram · RAG · FastAPI</p>
           <p class="featured-project__note">Архивная разработка. Ссылка на действующий сервис не подтверждена.</p>
           <div class="featured-project__actions"><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
@@ -564,9 +629,13 @@
           <a class="project-back" href="./#cases">← Все проекты</a>
           <p class="featured-project__eyebrow">AI · диалоговый сервис · архив</p>
           <h3 id="detail-psychologist">Психолог в кармане</h3>
-          <p class="featured-project__lead">Разработка диалогового помощника для психологической саморефлексии.</p>
-          <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>Тематические сценарии общения и работа с контекстом.</li><li>Поиск по базе знаний.</li></ul>
+          <p class="project-promise">Пространство для осмысления переживаний</p>
+          <p class="featured-project__lead">Проект создавался как инструмент психологической саморефлексии: пользователь может сформулировать вопрос, обсудить переживания и взглянуть на ситуацию с другой стороны в формате спокойного диалога.</p>
+          <p class="project-audience"><strong>Для кого:</strong> Кейс разработки специализированных диалоговых помощников с предметной базой знаний.</p>
+          <h4>Что даёт продукт</h4>
+          <div class="project-benefits"><div class="featured-module project-benefit"><strong>Контекстный диалог</strong><span>Общение в рамках тематических сценариев вместо разрозненных одноразовых ответов.</span></div>
+            <div class="featured-module project-benefit"><strong>Работа с материалами</strong><span>Поиск релевантных фрагментов в базе знаний для подготовки ответов.</span></div></div>
+          <div class="project-value"><h4>В чём ценность</h4><p>Кейс применения AI к деликатной предметной области, где важно отделять автоматизированную информационную помощь от профессиональной консультации.</p></div>
           <h4>Технологии</h4><p class="project-detail__stack">AI · RAG · FastAPI</p>
           <p class="featured-project__note">Архивный проект, выводится из эксплуатации. Не является медицинским сервисом.</p>
           <div class="featured-project__actions"><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
@@ -576,9 +645,14 @@
           <a class="project-back" href="./#cases">← Все проекты</a>
           <p class="featured-project__eyebrow">Android / Windows · передача файлов</p>
           <h3 id="detail-filedrop">FileDrop</h3>
-          <p class="featured-project__lead">Кроссплатформенное приложение для прямой передачи файлов между устройствами в локальной сети.</p>
-          <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>Общая кодовая база для Android и Windows.</li><li>Нативные платформенные оболочки, тесты и инструменты упаковки Windows-инсталлятора.</li></ul>
+          <p class="project-promise">Файлы между телефоном и компьютером напрямую</p>
+          <p class="featured-project__lead">Когда нужно перенести документ или фотографию с телефона на компьютер, не хочется отправлять файл самому себе в мессенджере. FileDrop создавался как прямой способ передачи файлов между Android и Windows в локальной сети.</p>
+          <p class="project-audience"><strong>Для кого:</strong> Для пользователей, которые регулярно работают с телефоном и компьютером в одной сети.</p>
+          <h4>Что даёт продукт</h4>
+          <div class="project-benefits"><div class="featured-module project-benefit"><strong>Прямая передача</strong><span>Обмен файлами по локальной сети между поддерживаемыми устройствами.</span></div>
+            <div class="featured-module project-benefit"><strong>Две платформы, единый продукт</strong><span>Общая кодовая база Flutter и нативные оболочки Android и Windows.</span></div>
+            <div class="featured-module project-benefit"><strong>Подготовка к распространению</strong><span>Сборка APK, Windows-бандла и инсталлятора; предусмотрены юнит- и виджет-тесты.</span></div></div>
+          <div class="project-value"><h4>В чём ценность</h4><p>Практичная кроссплатформенная разработка, которая решает одну повседневную задачу без обязательного облачного посредника.</p></div>
           <h4>Технологии</h4><p class="project-detail__stack">Flutter · Dart · Kotlin · Windows</p>
           <p class="featured-project__note">Исходный код и сборочные инструкции существуют; общедоступный установщик не подтверждён.</p>
           <div class="featured-project__actions"><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
@@ -586,11 +660,17 @@
 
         <section id="project-eunoia" class="project-detail featured-project" aria-labelledby="detail-eunoia" tabindex="-1">
           <a class="project-back" href="./#cases">← Все проекты</a>
-          <p class="featured-project__eyebrow">Web · RAG · MVP</p>
+          <p class="featured-project__eyebrow">AI · предметная база знаний · MVP</p>
           <h3 id="detail-eunoia">EUNOIA</h3>
-          <p class="featured-project__lead">Русскоязычный веб-сервис для саморефлексии взрослых с ответами на основе загруженных материалов.</p>
-          <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>Веб-интерфейс с авторизацией, чатом, обратной связью и административной панелью.</li><li>Обработка PDF, EPUB, DOCX и TXT, поиск по фрагментам источников.</li><li>Проверки ответов и отдельная маршрутизация кризисных запросов.</li><li>Реализован учёт кредитов и ручное пополнение; реальный эквайринг отложен.</li></ul>
+          <p class="project-promise">Диалог с опорой на знания</p>
+          <p class="featured-project__lead">EUNOIA исследует возможности предметного AI-собеседника, который отвечает не только на основе общих знаний модели, но и с опорой на загруженные материалы. Цель — создать удобное пространство для саморефлексии с вниманием к границам автоматизированной помощи.</p>
+          <p class="project-audience"><strong>Для кого:</strong> MVP для взрослых пользователей и пример архитектуры специализированных AI-продуктов с управляемой базой знаний.</p>
+          <h4>Что даёт продукт</h4>
+          <div class="project-benefits"><div class="featured-module project-benefit"><strong>Полноценный веб-интерфейс</strong><span>Авторизация по email, согласия, чаты, история, обратная связь, административная панель.</span></div>
+            <div class="featured-module project-benefit"><strong>Загрузка и обработка знаний</strong><span>Поддержка PDF, EPUB, DOCX и TXT, разбиение материалов на фрагменты, эмбеддинги и поиск релевантного контекста.</span></div>
+            <div class="featured-module project-benefit"><strong>Контроль качества</strong><span>Проверки ответа на нежелательные раскрытия, небезопасные советы и запросы диагноза; отдельная маршрутизация кризисных обращений.</span></div>
+            <div class="featured-module project-benefit"><strong>Продуктовая архитектура</strong><span>Учёт кредитов, ручное пополнение, административное управление материалами; реальный эквайринг отложен.</span></div></div>
+          <div class="project-value"><h4>В чём ценность</h4><p>Демонстрация полного цикла построения RAG-продукта: от загрузки знаний до веб-интерфейса, проверок ответов и модели монетизации.</p></div>
           <h4>Технологии</h4><p class="project-detail__stack">Next.js · FastAPI · PostgreSQL · Qdrant · RAG</p>
           <p class="featured-project__note">MVP в коде; публичный запуск не подтверждён. Не заменяет профессиональную помощь.</p>
           <div class="featured-project__actions"><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
@@ -600,9 +680,13 @@
           <a class="project-back" href="./#cases">← Все проекты</a>
           <p class="featured-project__eyebrow">Web · Telegram · архив</p>
           <h3 id="detail-elitles">ЭЛИТЛЕС</h3>
-          <p class="featured-project__lead">Корпоративный сайт и отдельная автоматизация складских задач.</p>
-          <h4>Возможности и реализованные компоненты</h4>
-          <ul class="project-detail__list"><li>Сайт с калькулятором.</li><li>Складской Telegram-бот.</li></ul>
+          <p class="project-promise">Цифровая автоматизация отраслевого бизнеса</p>
+          <p class="featured-project__lead">Кейс разработки цифровых инструментов для компании: внешняя витрина помогает клиентам знакомиться с предложением, а отдельный Telegram-бот предназначен для автоматизации складских задач.</p>
+          <p class="project-audience"><strong>Для кого:</strong> Для торговых и производственных компаний, которым нужны собственные отраслевые решения.</p>
+          <h4>Что даёт продукт</h4>
+          <div class="project-benefits"><div class="featured-module project-benefit"><strong>Корпоративный сайт</strong><span>Представление компании и её предложения, калькулятор для клиентского сценария.</span></div>
+            <div class="featured-module project-benefit"><strong>Складской Telegram-бот</strong><span>Отдельный интерфейс автоматизации внутренних операций в привычном мессенджере.</span></div></div>
+          <div class="project-value"><h4>В чём ценность</h4><p>Пример сочетания клиентского веб-сервиса и внутренних инструментов бизнеса в одном заказном проекте.</p></div>
           <h4>Технологии</h4><p class="project-detail__stack">Web · Telegram</p>
           <p class="featured-project__note">Сайт снят с публикации; актуальной публичной ссылки нет.</p>
           <div class="featured-project__actions"><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
