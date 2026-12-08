@@ -21,6 +21,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Deep links open the selected case without JavaScript. */
+    .project-detail:not(:target){display:none}
+    .project-detail:target{display:block;scroll-margin-top:100px;margin-top:32px;overflow-wrap:anywhere}
+    .project-detail .project-back{display:inline-block;margin-bottom:18px;color:#b8a2ff;text-decoration:underline;text-underline-offset:3px}
+    .project-detail h4{margin:22px 0 8px;font-size:1rem}
+    .project-detail__list{padding-left:1.35rem;list-style:disc;line-height:1.65}
+    .project-detail__list li{margin-bottom:8px}
+    .project-detail__stack{line-height:1.6}
+    .project-title-link{color:inherit;text-decoration:none}
+    .project-title-link:hover{text-decoration:underline;text-underline-offset:4px}
+    .project-title-link:focus-visible,.project-back:focus-visible{outline:2px solid #b8a2ff;outline-offset:4px}
+    .portfolio-archive__body a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:600px){.project-detail:target{scroll-margin-top:82px;margin-top:20px}}
+    @media print{.project-detail:not(:target){display:block}}
+  </style>
 </head>
 <body>
 
@@ -43,10 +59,10 @@
     <span class="side-rail__label" aria-hidden="true">GRUNVALDLAB / PORTFOLIO</span>
     <div class="side-rail__line" aria-hidden="true"></div>
     <nav class="side-projects" aria-label="Проекты слева">
-      <a href="https://servgo.ru" target="_blank" rel="noopener noreferrer" class="side-project"><span class="side-project__dot"></span><span class="side-project__name">ServGo</span></a>
-      <a href="https://t.me/MySushef_bot" target="_blank" rel="noopener noreferrer" class="side-project"><span class="side-project__dot"></span><span class="side-project__name">Сушеф</span></a>
-      <a href="https://t.me/mypersonalcc_bot" target="_blank" rel="noopener noreferrer" class="side-project"><span class="side-project__dot"></span><span class="side-project__name">AI Assistant</span></a>
-      <a href="https://t.me/a_ticketbot" target="_blank" rel="noopener noreferrer" class="side-project"><span class="side-project__dot"></span><span class="side-project__name">Flight Bot</span></a>
+      <a href="./#project-servgo" class="side-project"><span class="side-project__dot"></span><span class="side-project__name">ServGo</span></a>
+      <a href="./#project-sushef" class="side-project"><span class="side-project__dot"></span><span class="side-project__name">Сушеф</span></a>
+      <a href="./#project-assistant" class="side-project"><span class="side-project__dot"></span><span class="side-project__name">AI Assistant</span></a>
+      <a href="./#project-flight" class="side-project"><span class="side-project__dot"></span><span class="side-project__name">Flight Bot</span></a>
     </nav>
     <div class="side-rail__line" aria-hidden="true"></div>
     <span class="side-rail__dot" aria-hidden="true"></span>
@@ -56,9 +72,9 @@
     <span class="side-rail__dot side-rail__dot--cyan" aria-hidden="true"></span>
     <div class="side-rail__line" aria-hidden="true"></div>
     <nav class="side-projects" aria-label="Разделы портфолио">
-      <a href="#servgo-heading" class="side-project side-project--cyan"><span class="side-project__dot"></span><span class="side-project__name">ServGo · Студия</span></a>
-      <a href="#mnebyvpn-heading" class="side-project side-project--cyan"><span class="side-project__dot"></span><span class="side-project__name">Мне бы VPN</span></a>
-      <a href="https://github.com/grunvald91/BandSongbook" target="_blank" rel="noopener noreferrer" class="side-project side-project--cyan"><span class="side-project__dot"></span><span class="side-project__name">BandSongbook</span></a>
+      <a href="./#project-servgo" class="side-project side-project--cyan"><span class="side-project__dot"></span><span class="side-project__name">ServGo · Студия</span></a>
+      <a href="./#project-mnebyvpn" class="side-project side-project--cyan"><span class="side-project__dot"></span><span class="side-project__name">Мне бы VPN</span></a>
+      <a href="./#project-band" class="side-project side-project--cyan"><span class="side-project__dot"></span><span class="side-project__name">BandSongbook</span></a>
       <a href="#cases" class="side-project side-project--cyan"><span class="side-project__dot"></span><span class="side-project__name">Все проекты</span></a>
     </nav>
     <div class="side-rail__line" aria-hidden="true"></div>
@@ -113,16 +129,16 @@
 
       <!-- Floating preview tiles for larger screens -->
       <div class="hero-tiles hero-tiles--left">
-        <a href="https://servgo.ru" target="_blank" rel="noopener noreferrer" class="hero-tile" style="--delay:0s;--tx:-6px"><span class="hero-tile__status"></span><span class="hero-tile__name">ServGo</span><span class="hero-tile__tag">SaaS · бизнес</span></a>
-        <a href="https://t.me/MySushef_bot" target="_blank" rel="noopener noreferrer" class="hero-tile" style="--delay:-2.5s;--tx:4px"><span class="hero-tile__status"></span><span class="hero-tile__name">Сушеф</span><span class="hero-tile__tag">AI · кулинария</span></a>
-        <a href="https://t.me/mypersonalcc_bot" target="_blank" rel="noopener noreferrer" class="hero-tile hero-tile--cyan" style="--delay:-5s;--tx:-3px"><span class="hero-tile__status"></span><span class="hero-tile__name">AI Assistant</span><span class="hero-tile__tag">Агенты · инструменты</span></a>
-        <a href="https://t.me/a_ticketbot" target="_blank" rel="noopener noreferrer" class="hero-tile" style="--delay:-7.5s;--tx:5px"><span class="hero-tile__status"></span><span class="hero-tile__name">Flight Bot</span><span class="hero-tile__tag">Поиск · мониторинг</span></a>
+        <a href="./#project-servgo" class="hero-tile" style="--delay:0s;--tx:-6px"><span class="hero-tile__status"></span><span class="hero-tile__name">ServGo</span><span class="hero-tile__tag">SaaS · бизнес</span></a>
+        <a href="./#project-sushef" class="hero-tile" style="--delay:-2.5s;--tx:4px"><span class="hero-tile__status"></span><span class="hero-tile__name">Сушеф</span><span class="hero-tile__tag">AI · кулинария</span></a>
+        <a href="./#project-assistant" class="hero-tile hero-tile--cyan" style="--delay:-5s;--tx:-3px"><span class="hero-tile__status"></span><span class="hero-tile__name">AI Assistant</span><span class="hero-tile__tag">Агенты · инструменты</span></a>
+        <a href="./#project-flight" class="hero-tile" style="--delay:-7.5s;--tx:5px"><span class="hero-tile__status"></span><span class="hero-tile__name">Flight Bot</span><span class="hero-tile__tag">Билеты · MCP</span></a>
       </div>
 
       <div class="hero-tiles hero-tiles--right">
-        <a href="#servgo-heading" class="hero-tile" style="--delay:-1.5s;--tx:5px"><span class="hero-tile__status"></span><span class="hero-tile__name">ServGo · Студия</span><span class="hero-tile__tag">AI Growth OS</span></a>
-        <a href="#mnebyvpn-heading" class="hero-tile hero-tile--cyan" style="--delay:-4s;--tx:-4px"><span class="hero-tile__status"></span><span class="hero-tile__name">Мне бы VPN</span><span class="hero-tile__tag">VPN · Smart DNS</span></a>
-        <a href="https://github.com/grunvald91/BandSongbook" target="_blank" rel="noopener noreferrer" class="hero-tile" style="--delay:-6.5s;--tx:3px"><span class="hero-tile__status"></span><span class="hero-tile__name">BandSongbook</span><span class="hero-tile__tag">Android · музыка</span></a>
+        <a href="./#project-servgo" class="hero-tile" style="--delay:-1.5s;--tx:5px"><span class="hero-tile__status"></span><span class="hero-tile__name">ServGo · Студия</span><span class="hero-tile__tag">AI Growth OS</span></a>
+        <a href="./#project-mnebyvpn" class="hero-tile hero-tile--cyan" style="--delay:-4s;--tx:-4px"><span class="hero-tile__status"></span><span class="hero-tile__name">Мне бы VPN</span><span class="hero-tile__tag">VPN · Smart DNS</span></a>
+        <a href="./#project-band" class="hero-tile" style="--delay:-6.5s;--tx:3px"><span class="hero-tile__status"></span><span class="hero-tile__name">BandSongbook</span><span class="hero-tile__tag">Android · музыка</span></a>
         <a href="#cases" class="hero-tile hero-tile--cyan" style="--delay:-8.5s;--tx:-5px"><span class="hero-tile__status"></span><span class="hero-tile__name">Другие работы</span><span class="hero-tile__tag">AI · Web · Telegram</span></a>
       </div>
 
@@ -364,19 +380,19 @@
             <span class="featured-project__eyebrow">Флагманский проект · единая SaaS-платформа в развитии</span>
             <span class="featured-project__mark" aria-hidden="true">SG</span>
           </div>
-          <h3 id="servgo-heading">ServGo <span>— цифровая платформа управления сервисным бизнесом</span></h3>
+          <h3 id="servgo-heading"><a class="project-title-link" href="./#project-servgo">ServGo <span>— цифровая платформа управления сервисным бизнесом</span></a></h3>
           <p class="featured-project__lead">ServGo объединяет клиентский путь и рабочие инструменты владельца компании в одной экосистеме. Это не отдельный Telegram-бот для записи: платформа проектируется для управления расписанием, клиентской базой, персоналом, коммуникациями и ростом бизнеса. Разные модули находятся на разных этапах разработки и проверки.</p>
           <div class="featured-modules" aria-label="Направления единой платформы ServGo">
             <div class="featured-module"><strong>Запись и CRM</strong><span>BookingBot: услуги, специалисты, свободные окна, онлайн-запись, напоминания, личный кабинет и история клиентов.</span></div>
             <div class="featured-module"><strong>Студия · AI Growth OS</strong><span>Единое пространство работы с ИИ: контент-планы, посты, статьи, изображения, видео, анализ конкурентов и согласование публикаций.</span></div>
             <div class="featured-module"><strong>Смена</strong><span>Учёт сотрудников и рабочих смен: QR-подтверждение, селфи, история рабочего времени, комментарии и предварительные начисления.</span></div>
-            <div class="featured-module"><strong>Mail</strong><span>Коммуникации с клиентской базой: подготовка рассылок, повторные обращения, сегменты и анализ результатов.</span></div>
-            <div class="featured-module"><strong>SEO и привлечение</strong><span>Подбор тем, подготовка материалов, внутренняя перелинковка и процессы выпуска статей с AI-проверкой.</span></div>
+            <div class="featured-module"><strong>Mail</strong><span>Коммуникации с клиентской базой: почта, подготовка рассылок, повторные обращения и сегменты.</span></div>
+            <div class="featured-module"><strong>SEO и привлечение</strong><span>Подбор тем, подготовка и проверка статей, редакционный блог с поддержкой обложек и публикацией материалов.</span></div>
             <div class="featured-module"><strong>AI-помощник владельца</strong><span>Развиваемые функции аналитики, ежедневных сводок, голосового интерфейса и помощи в операционных задачах.</span></div>
           </div>
           <p class="featured-project__note">BookingBot, Студия (AI Growth OS), Смена, Mail и SEO — направления одной платформы ServGo, а не отдельные самостоятельные продукты в этом портфолио.</p>
           <div class="featured-project__actions">
-            <a href="https://servgo.ru" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Сайт ServGo <span aria-hidden="true">↗</span></a>
+            <a href="./#project-servgo" class="btn btn-primary">Подробнее о ServGo →</a><a href="https://servgo.ru" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Сайт ServGo ↗</a>
             <a href="#contact" class="btn btn-ghost">Обсудить разработку</a>
           </div>
         </article>
@@ -384,20 +400,20 @@
         <!-- MNEBYVPN: отдельный продукт GrunvaldLab -->
         <article class="vpn-project fade-up" aria-labelledby="mnebyvpn-heading">
           <div class="vpn-project__content">
-            <p class="vpn-project__eyebrow">Собственный продукт · в разработке</p>
-            <h3 id="mnebyvpn-heading">Мне бы <span>VPN</span></h3>
-            <p class="vpn-project__lead">Проект сервиса защищённого интернет-доступа с VPN и собственным Smart DNS. Разрабатываю единую систему подписок, веб-кабинет и Telegram-бота, чтобы подключение и управление доступом были простыми для пользователя.</p>
+            <p class="vpn-project__eyebrow">Собственный продукт · VPN / Smart DNS / Telegram-прокси</p>
+            <h3 id="mnebyvpn-heading"><a class="project-title-link" href="./#project-mnebyvpn">Мне бы <span>VPN</span></a></h3>
+            <p class="vpn-project__lead">Сервис с тремя способами подключения: VPN, собственный Smart DNS и Telegram-прокси. Веб-кабинет и Telegram-бот объединяют управление доступом и региональными профилями.</p>
             <ul class="vpn-project__features" aria-label="Компоненты проекта">
               <li>VPN-подключения</li>
-              <li>Smart DNS · исследование и разработка</li>
+              <li>Smart DNS · региональные профили</li><li>Telegram-прокси</li>
               <li>Личный веб-кабинет</li>
               <li>Telegram-бот для подписок</li>
             </ul>
             <div class="vpn-project__actions">
-              <a href="https://mnebyvpn.site" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Сайт проекта <span aria-hidden="true">↗</span></a>
+              <a href="./#project-mnebyvpn" class="btn btn-primary">Подробнее о проекте →</a><a href="https://mnebyvpn.site" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Сайт проекта ↗</a>
               <a href="https://t.me/MnebyVPN_bot" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Telegram-бот <span aria-hidden="true">↗</span></a>
             </div>
-            <p class="vpn-project__status">Проект проходит интеграционные проверки. Работоспособность публичного подключения, оплаты и автоматической выдачи доступа пока не подтверждена.</p>
+            <p class="vpn-project__status">Доступность конкретных узлов и способов подключения зависит от сети и клиентского приложения. Сервис продолжает развиваться.</p>
           </div>
           <div class="vpn-project__illustration" aria-hidden="true">
             <span class="vpn-project__orb"></span>
@@ -408,48 +424,189 @@
 
         <div class="portfolio-subheading">
           <h3>Другие проекты</h3>
-          <p>Для открытых проектов доступен переход; предыдущие разработки показаны без внешних ссылок.</p>
+          <p>Нажмите на карточку, чтобы узнать назначение, возможности, технологии и перейти к сервису, если он доступен.</p>
         </div>
         <div class="cases-grid">
-          <a href="https://t.me/MySushef_bot" target="_blank" rel="noopener noreferrer" class="case-card fade-up tilt-card" aria-label="Сушеф — открыть Telegram-бота">
-            <span class="case-handle">Telegram · AI</span><h3 class="case-title">Сушеф</h3>
-            <p class="case-desc">Кулинарный AI-помощник: рецепты из имеющихся продуктов, пошаговая готовка, таймеры, меню и учёт предпочтений.</p>
-            <ul class="case-tags" aria-label="Технологии"><li>Python</li><li>Telegram</li><li>AI</li></ul><span class="case-arrow" aria-hidden="true">↗</span>
+          <a href="./#project-sushef" class="case-card fade-up tilt-card" aria-label="Сушеф — подробнее о проекте">
+            <span class="case-handle">Telegram · кулинарный AI-помощник</span><h3 class="case-title">Сушеф</h3>
+            <p class="case-desc">Помощник для домашней кухни, который предлагает блюда из имеющихся продуктов и сопровождает процесс приготовления.</p>
+            <ul class="case-tags" aria-label="Технологии"><li>Python</li><li>Telegram</li><li>AI</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
-          <a href="https://t.me/a_ticketbot" target="_blank" rel="noopener noreferrer" class="case-card fade-up tilt-card" aria-label="Flight Bot — открыть Telegram-бота">
-            <span class="case-handle">Telegram · Travel</span><h3 class="case-title">Flight Bot</h3>
-            <p class="case-desc">Поиск авиабилетов по городам и датам, избранные маршруты и мониторинг изменений цен.</p>
-            <ul class="case-tags" aria-label="Технологии"><li>Python</li><li>поиск</li><li>мониторинг</li></ul><span class="case-arrow" aria-hidden="true">↗</span>
+          <a href="./#project-flight" class="case-card fade-up tilt-card" aria-label="Flight Bot · Билеты — подробнее о проекте">
+            <span class="case-handle">Telegram · путешествия · MCP</span><h3 class="case-title">Flight Bot · Билеты</h3>
+            <p class="case-desc">Помощник для поиска выгодных билетов и подготовки поездок. Вместо повторного ввода пассажирских данных предусмотрена работа с сохранёнными профилями.</p>
+            <ul class="case-tags" aria-label="Технологии"><li>Python</li><li>Telegram</li><li>MCP</li><li>Aviasales</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
-          <a href="https://t.me/mypersonalcc_bot" target="_blank" rel="noopener noreferrer" class="case-card fade-up tilt-card" aria-label="Личный AI-ассистент — открыть Telegram-бота">
+          <a href="./#project-assistant" class="case-card fade-up tilt-card" aria-label="Личный AI-ассистент — подробнее о проекте">
             <span class="case-handle">Telegram · AI-агенты</span><h3 class="case-title">Личный AI-ассистент</h3>
-            <p class="case-desc">Помощник с диалогом, инструментами для GitHub и обработкой практических запросов. Новые сценарии развиваются.</p>
-            <ul class="case-tags" aria-label="Технологии"><li>AI</li><li>GitHub</li><li>Telegram</li></ul><span class="case-arrow" aria-hidden="true">↗</span>
+            <p class="case-desc">Универсальный помощник для работы, программирования и повседневных задач прямо в Telegram.</p>
+            <ul class="case-tags" aria-label="Технологии"><li>Telegram Serverless</li><li>AI API</li><li>GitHub</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
-          <article id="guide-sochi" class="case-card case-card--static fade-up" aria-label="Гид по Сочи — описание проекта">
+          <a href="./#project-band" class="case-card fade-up tilt-card" aria-label="BandSongbook — подробнее о проекте">
+            <span class="case-handle">Android · приложение для музыкантов</span><h3 class="case-title">BandSongbook</h3>
+            <p class="case-desc">Песенник и рабочий инструмент музыкальной команды: репертуар, аккорды и подготовка сет-листов.</p>
+            <ul class="case-tags" aria-label="Технологии"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>WorkManager</li></ul><span class="case-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="./#project-sochi" class="case-card fade-up tilt-card" aria-label="Гид по Сочи — подробнее о проекте">
             <span class="case-handle">AI · городской гид · архив</span><h3 class="case-title">Гид по Сочи</h3>
-            <p class="case-desc">Telegram-проект городского AI-гида: подбор интересных мест, ответы на вопросы о городе и поиск по тематической базе знаний. Описание разработки без ссылки на бот.</p>
-            <ul class="case-tags" aria-label="Технологии"><li>RAG</li><li>Telegram</li><li>FastAPI</li></ul>
-          </article>
-          <article id="psychologist-project" class="case-card case-card--static fade-up" aria-label="Психолог в кармане — описание проекта">
+            <p class="case-desc">Разработка городского помощника в Telegram для поиска интересных мест и ответов на вопросы о Сочи.</p>
+            <ul class="case-tags" aria-label="Технологии"><li>Telegram</li><li>RAG</li><li>FastAPI</li></ul><span class="case-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="./#project-psychologist" class="case-card fade-up tilt-card" aria-label="Психолог в кармане — подробнее о проекте">
             <span class="case-handle">AI · диалоговый сервис · архив</span><h3 class="case-title">Психолог в кармане</h3>
-            <p class="case-desc">Разработка диалогового AI-помощника психологической поддержки: тематические сценарии общения, работа с контекстом и поиск по базе знаний. Проект выводится из эксплуатации; публичной ссылки нет.</p>
-            <ul class="case-tags" aria-label="Технологии"><li>AI</li><li>FastAPI</li><li>RAG</li></ul>
-          </article>
-          <a href="https://github.com/grunvald91/BandSongbook" target="_blank" rel="noopener noreferrer" class="case-card fade-up tilt-card" aria-label="BandSongbook — посмотреть проект на GitHub">
-            <span class="case-handle">Android · приложение</span><h3 class="case-title">BandSongbook</h3>
-            <p class="case-desc">Приложение для музыкантов: песни, сет-листы, аккорды и синхронизация данных. Код проекта на GitHub.</p>
-            <ul class="case-tags" aria-label="Технологии"><li>Kotlin</li><li>Android</li><li>синхронизация</li></ul><span class="case-arrow" aria-hidden="true">↗</span>
+            <p class="case-desc">Разработка диалогового помощника для психологической саморефлексии.</p>
+            <ul class="case-tags" aria-label="Технологии"><li>AI</li><li>RAG</li><li>FastAPI</li></ul><span class="case-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="./#project-filedrop" class="case-card fade-up tilt-card" aria-label="FileDrop — подробнее о проекте">
+            <span class="case-handle">Android / Windows · передача файлов</span><h3 class="case-title">FileDrop</h3>
+            <p class="case-desc">Кроссплатформенное приложение для прямой передачи файлов между устройствами в локальной сети.</p>
+            <ul class="case-tags" aria-label="Технологии"><li>Flutter</li><li>Dart</li><li>Kotlin</li><li>Windows</li></ul><span class="case-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="./#project-eunoia" class="case-card fade-up tilt-card" aria-label="EUNOIA — подробнее о проекте">
+            <span class="case-handle">Web · RAG · MVP</span><h3 class="case-title">EUNOIA</h3>
+            <p class="case-desc">Русскоязычный веб-сервис для саморефлексии взрослых с ответами на основе загруженных материалов.</p>
+            <ul class="case-tags" aria-label="Технологии"><li>Next.js</li><li>FastAPI</li><li>PostgreSQL</li><li>Qdrant</li></ul><span class="case-arrow" aria-hidden="true">→</span>
           </a>
         </div>
-
         <details class="portfolio-archive fade-up">
           <summary>Ранее разработанные проекты <span>Архив / без ссылки на действующий сервис</span></summary>
           <div class="portfolio-archive__body">
-            <p><strong>ЭЛИТЛЕС:</strong> корпоративный сайт с калькулятором и отдельный складской Telegram-бот. Сайт снят с публикации.</p>
-            <p><strong>FileDrop и другие:</strong> дополнительные разработки, которые не входят в текущую продуктовую витрину.</p>
+            <p><a href="./#project-elitles"><strong>ЭЛИТЛЕС:</strong> корпоративный сайт и складской Telegram-бот →</a></p>
+            <p><a href="./#project-filedrop"><strong>FileDrop:</strong> передача файлов между Android и Windows →</a></p>
           </div>
         </details>
+
+        <section id="project-servgo" class="project-detail featured-project" aria-labelledby="detail-servgo" tabindex="-1">
+          <a class="project-back" href="./#cases">← Все проекты</a>
+          <p class="featured-project__eyebrow">SaaS · автоматизация бизнеса</p>
+          <h3 id="detail-servgo">ServGo</h3>
+          <p class="featured-project__lead">Единая платформа для сервисных компаний: от первого обращения клиента до записи, работы сотрудников и продвижения.</p>
+          <h4>Возможности и реализованные компоненты</h4>
+          <ul class="project-detail__list"><li>BookingBot: онлайн-запись, каталог услуг, расписания специалистов, напоминания, клиентская база и кабинет администратора.</li><li>Студия: подготовка контента, статей, изображений и видео; AI-проверка материалов и управление задачами.</li><li>Смена: учёт рабочего времени, QR-подтверждение и селфи, отчёты и расчёт начислений.</li><li>Mail и SEO: инструменты рассылок, работы с клиентской базой и редакционный процесс публикации статей; поддержка обложек.</li><li>Веб-приложение с PWA-интерфейсом; голосовое управление и интеграции с ИИ продолжают развиваться.</li></ul>
+          <h4>Технологии</h4><p class="project-detail__stack">Python · FastAPI · PostgreSQL · Telegram · PWA · AI</p>
+          <p class="featured-project__note">Модули находятся на разных этапах внедрения; доступность конкретной функции зависит от конфигурации.</p>
+          <div class="featured-project__actions"><a href="https://servgo.ru" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Сайт ServGo <span aria-hidden="true">↗</span></a><a href="https://servgo.ru/studio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть студию <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+        </section>
+
+        <section id="project-mnebyvpn" class="project-detail featured-project" aria-labelledby="detail-mnebyvpn" tabindex="-1">
+          <a class="project-back" href="./#cases">← Все проекты</a>
+          <p class="featured-project__eyebrow">Сетевой сервис · три способа подключения</p>
+          <h3 id="detail-mnebyvpn">Мне бы VPN / MNEBYDNS</h3>
+          <p class="featured-project__lead">VPN, собственный Smart DNS и Telegram-прокси в единой продуктовой экосистеме. Подписки и региональные профили управляются через веб-кабинет и Telegram.</p>
+          <h4>Возможности и реализованные компоненты</h4>
+          <ul class="project-detail__list"><li>VPN: региональные профили и поддержка совместимых клиентских приложений.</li><li>Smart DNS: выборочная маршрутизация поддерживаемых сервисов через DNS-over-TLS; это не полноценный VPN и не шифрует весь трафик.</li><li>Telegram-прокси — отдельный способ подключения к Telegram.</li><li>В коде предусмотрены выдача профилей, учёт доступа, пробный период и управление общей квотой региональных DNS-профилей.</li></ul>
+          <h4>Технологии</h4><p class="project-detail__stack">TypeScript · PostgreSQL · Xray · AmneziaWG · DoT</p>
+          <p class="featured-project__note">Развиваемый сервис. Доступность узлов и подключений зависит от сети, страны и клиента.</p>
+          <div class="featured-project__actions"><a href="https://mnebyvpn.site" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Сайт проекта <span aria-hidden="true">↗</span></a><a href="https://t.me/MnebyVPN_bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Telegram-бот <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+        </section>
+
+        <section id="project-sushef" class="project-detail featured-project" aria-labelledby="detail-sushef" tabindex="-1">
+          <a class="project-back" href="./#cases">← Все проекты</a>
+          <p class="featured-project__eyebrow">Telegram · кулинарный AI-помощник</p>
+          <h3 id="detail-sushef">Сушеф</h3>
+          <p class="featured-project__lead">Помощник для домашней кухни, который предлагает блюда из имеющихся продуктов и сопровождает процесс приготовления.</p>
+          <h4>Возможности и реализованные компоненты</h4>
+          <ul class="project-detail__list"><li>Структурированные рецепты с ингредиентами, порциями и пошаговой готовкой.</li><li>Таймеры, сохранение прогресса приготовления и восстановление после перезапуска.</li><li>Меню на неделю, история рецептов, избранное и личная кулинарная книга.</li><li>Учёт вкусов, исключений, аллергенов и оценок блюд; помощь с исправлением неудачных блюд.</li><li>Сценарии общения в личных и групповых чатах; предусмотрены управление данными и поддержка.</li></ul>
+          <h4>Технологии</h4><p class="project-detail__stack">Python · Telegram · AI</p>
+          <p class="featured-project__note">Разработанные возможности описаны в документации проекта; бот не заменяет проверку пищевой безопасности.</p>
+          <div class="featured-project__actions"><a href="https://t.me/MySushef_bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть бота <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+        </section>
+
+        <section id="project-flight" class="project-detail featured-project" aria-labelledby="detail-flight" tabindex="-1">
+          <a class="project-back" href="./#cases">← Все проекты</a>
+          <p class="featured-project__eyebrow">Telegram · путешествия · MCP</p>
+          <h3 id="detail-flight">Flight Bot · Билеты</h3>
+          <p class="featured-project__lead">Помощник для поиска выгодных билетов и подготовки поездок. Вместо повторного ввода пассажирских данных предусмотрена работа с сохранёнными профилями.</p>
+          <h4>Возможности и реализованные компоненты</h4>
+          <ul class="project-detail__list"><li>Поиск авиабилетов по датам, направлениям и месяцам, фильтр прямых рейсов, подбор выгодных направлений.</li><li>История маршрутов и мониторинг цен.</li><li>Интеграция Туту MCP для поиска и подготовки оформления билетов; железнодорожные и автобусные сценарии развиваются.</li><li>Пассажирские профили и защищённое хранилище для повторного использования реквизитов; усиление защиты ключей.</li><li>Подтверждение покупки и уведомления о поездках — отдельный развиваемый сценарий. Оплата производится у поставщика билетов.</li></ul>
+          <h4>Технологии</h4><p class="project-detail__stack">Python · Telegram · MCP · Aviasales · Туту</p>
+          <p class="featured-project__note">Публичный сценарий оформления зависит от доступности поставщиков; сохранение профиля не означает автоматической покупки.</p>
+          <div class="featured-project__actions"><a href="https://t.me/a_ticketbot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть бота <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+        </section>
+
+        <section id="project-assistant" class="project-detail featured-project" aria-labelledby="detail-assistant" tabindex="-1">
+          <a class="project-back" href="./#cases">← Все проекты</a>
+          <p class="featured-project__eyebrow">Telegram · AI-агенты</p>
+          <h3 id="detail-assistant">Личный AI-ассистент</h3>
+          <p class="featured-project__lead">Универсальный помощник для работы, программирования и повседневных задач прямо в Telegram.</p>
+          <h4>Возможности и реализованные компоненты</h4>
+          <ul class="project-detail__list"><li>Диалог с потоковым отображением ответа и возможностью остановить генерацию.</li><li>Выбор модели для конкретного чата и настройка глубины размышлений.</li><li>Интеграции с ClaudeHub и NVIDIA NIM; инструменты для задач разработки и GitHub.</li><li>Serverless-архитектура Telegram без отдельного постоянно работающего сервера бота.</li></ul>
+          <h4>Технологии</h4><p class="project-detail__stack">Telegram Serverless · AI API · GitHub</p>
+          <p class="featured-project__note">Сценарии и доступность моделей зависят от подключённых провайдеров.</p>
+          <div class="featured-project__actions"><a href="https://t.me/mypersonalcc_bot" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Открыть бота <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+        </section>
+
+        <section id="project-band" class="project-detail featured-project" aria-labelledby="detail-band" tabindex="-1">
+          <a class="project-back" href="./#cases">← Все проекты</a>
+          <p class="featured-project__eyebrow">Android · приложение для музыкантов</p>
+          <h3 id="detail-band">BandSongbook</h3>
+          <p class="featured-project__lead">Песенник и рабочий инструмент музыкальной команды: репертуар, аккорды и подготовка сет-листов.</p>
+          <h4>Возможности и реализованные компоненты</h4>
+          <ul class="project-detail__list"><li>Библиотека текстов и аккордов в формате, близком к ChordPro.</li><li>Транспонирование, автопрокрутка с настройкой скорости и аудиовложения.</li><li>Создание и упорядочивание сет-листов для мероприятий.</li><li>Основа групповой синхронизации, фоновое обновление, разрешение конфликтов и JSON-резервные копии.</li></ul>
+          <h4>Технологии</h4><p class="project-detail__stack">Kotlin · Jetpack Compose · Room · WorkManager · Media3</p>
+          <p class="featured-project__note">Исходный код MVP доступен; публичная установка готового приложения не заявлена.</p>
+          <div class="featured-project__actions"><a href="https://github.com/grunvald91/BandSongbook" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Исходный код на GitHub <span aria-hidden="true">↗</span></a><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+        </section>
+
+        <section id="project-sochi" class="project-detail featured-project" aria-labelledby="detail-sochi" tabindex="-1">
+          <a class="project-back" href="./#cases">← Все проекты</a>
+          <p class="featured-project__eyebrow">AI · городской гид · архив</p>
+          <h3 id="detail-sochi">Гид по Сочи</h3>
+          <p class="featured-project__lead">Разработка городского помощника в Telegram для поиска интересных мест и ответов на вопросы о Сочи.</p>
+          <h4>Возможности и реализованные компоненты</h4>
+          <ul class="project-detail__list"><li>Подбор мест и тематические ответы.</li><li>Поиск по базе знаний и работа с контекстом диалога.</li></ul>
+          <h4>Технологии</h4><p class="project-detail__stack">Telegram · RAG · FastAPI</p>
+          <p class="featured-project__note">Архивная разработка. Ссылка на действующий сервис не подтверждена.</p>
+          <div class="featured-project__actions"><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+        </section>
+
+        <section id="project-psychologist" class="project-detail featured-project" aria-labelledby="detail-psychologist" tabindex="-1">
+          <a class="project-back" href="./#cases">← Все проекты</a>
+          <p class="featured-project__eyebrow">AI · диалоговый сервис · архив</p>
+          <h3 id="detail-psychologist">Психолог в кармане</h3>
+          <p class="featured-project__lead">Разработка диалогового помощника для психологической саморефлексии.</p>
+          <h4>Возможности и реализованные компоненты</h4>
+          <ul class="project-detail__list"><li>Тематические сценарии общения и работа с контекстом.</li><li>Поиск по базе знаний.</li></ul>
+          <h4>Технологии</h4><p class="project-detail__stack">AI · RAG · FastAPI</p>
+          <p class="featured-project__note">Архивный проект, выводится из эксплуатации. Не является медицинским сервисом.</p>
+          <div class="featured-project__actions"><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+        </section>
+
+        <section id="project-filedrop" class="project-detail featured-project" aria-labelledby="detail-filedrop" tabindex="-1">
+          <a class="project-back" href="./#cases">← Все проекты</a>
+          <p class="featured-project__eyebrow">Android / Windows · передача файлов</p>
+          <h3 id="detail-filedrop">FileDrop</h3>
+          <p class="featured-project__lead">Кроссплатформенное приложение для прямой передачи файлов между устройствами в локальной сети.</p>
+          <h4>Возможности и реализованные компоненты</h4>
+          <ul class="project-detail__list"><li>Общая кодовая база для Android и Windows.</li><li>Нативные платформенные оболочки, тесты и инструменты упаковки Windows-инсталлятора.</li></ul>
+          <h4>Технологии</h4><p class="project-detail__stack">Flutter · Dart · Kotlin · Windows</p>
+          <p class="featured-project__note">Исходный код и сборочные инструкции существуют; общедоступный установщик не подтверждён.</p>
+          <div class="featured-project__actions"><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+        </section>
+
+        <section id="project-eunoia" class="project-detail featured-project" aria-labelledby="detail-eunoia" tabindex="-1">
+          <a class="project-back" href="./#cases">← Все проекты</a>
+          <p class="featured-project__eyebrow">Web · RAG · MVP</p>
+          <h3 id="detail-eunoia">EUNOIA</h3>
+          <p class="featured-project__lead">Русскоязычный веб-сервис для саморефлексии взрослых с ответами на основе загруженных материалов.</p>
+          <h4>Возможности и реализованные компоненты</h4>
+          <ul class="project-detail__list"><li>Веб-интерфейс с авторизацией, чатом, обратной связью и административной панелью.</li><li>Обработка PDF, EPUB, DOCX и TXT, поиск по фрагментам источников.</li><li>Проверки ответов и отдельная маршрутизация кризисных запросов.</li><li>Реализован учёт кредитов и ручное пополнение; реальный эквайринг отложен.</li></ul>
+          <h4>Технологии</h4><p class="project-detail__stack">Next.js · FastAPI · PostgreSQL · Qdrant · RAG</p>
+          <p class="featured-project__note">MVP в коде; публичный запуск не подтверждён. Не заменяет профессиональную помощь.</p>
+          <div class="featured-project__actions"><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+        </section>
+
+        <section id="project-elitles" class="project-detail featured-project" aria-labelledby="detail-elitles" tabindex="-1">
+          <a class="project-back" href="./#cases">← Все проекты</a>
+          <p class="featured-project__eyebrow">Web · Telegram · архив</p>
+          <h3 id="detail-elitles">ЭЛИТЛЕС</h3>
+          <p class="featured-project__lead">Корпоративный сайт и отдельная автоматизация складских задач.</p>
+          <h4>Возможности и реализованные компоненты</h4>
+          <ul class="project-detail__list"><li>Сайт с калькулятором.</li><li>Складской Telegram-бот.</li></ul>
+          <h4>Технологии</h4><p class="project-detail__stack">Web · Telegram</p>
+          <p class="featured-project__note">Сайт снят с публикации; актуальной публичной ссылки нет.</p>
+          <div class="featured-project__actions"><a href="./#contact" class="btn btn-ghost">Обсудить похожий проект</a></div>
+        </section>
       </div>
     </section>
 
