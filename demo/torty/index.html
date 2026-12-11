@@ -1,0 +1,32 @@
+<!doctype html><html lang="ru" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#12281e"><meta name="description" content="Демо предзаказа новогодних тортов"><title>Сахар и снег • Предзаказ тортов</title><link rel="stylesheet" href="pico.min.css"><link rel="stylesheet" href="demo.css"></head><body>
+<header><div class="wrap top"><a class="brand" href="#" aria-label="Сахар и снег, начало страницы"><span class="snow" aria-hidden="true">✷</span> Сахар и снег</a><span class="tag">Брест · Демо-витрина</span></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+ <img class="hero-photo" src="hero.webp" alt="" fetchpriority="high">
+ <div class="hero-frame" aria-hidden="true"></div>
+ <svg class="hero-seal" aria-hidden="true" focusable="false" viewBox="0 0 124 124"><circle cx="62" cy="62" r="60.5" fill="#172c21" fill-opacity=".92" stroke="#f1d19e"/><circle cx="62" cy="62" r="54.5" fill="none" stroke="#ddba78" stroke-opacity=".56"/><g text-anchor="middle" fill="#fff0c8" font-family="system-ui,sans-serif" font-weight="700" font-size="13"><text x="62" y="35" textLength="55" lengthAdjust="spacingAndGlyphs">ЗИМНЯЯ</text><text x="62" y="51" textLength="42" lengthAdjust="spacingAndGlyphs">СЕРИЯ</text><text x="62" y="96" textLength="58" lengthAdjust="spacingAndGlyphs">2026 / 27</text></g><path fill="#edc67f" d="M62 59l2 7 6-4-4 6 7 2-7 2 4 6-6-4-2 7-2-7-6 4 4-6-7-2 7-2-4-6 6 4z"/></svg>
+ <div class="hero-copy"><p class="eyebrow"><span aria-hidden="true">✷</span> Праздничная коллекция</p><h1 id="hero-title">Новый год<br><em>в разрезе</em></h1><p class="hero-lede">Три праздничных торта. Заберите свой в Бресте с 29 по 31 декабря.</p><a id="show-menu" href="#menu">Выбрать торт</a></div>
+ <div class="hero-credit" aria-hidden="true">ЗИМНИЙ ЛЕС · ШОКОЛАД И ВИШНЯ</div>
+</section>
+<nav aria-label="Режим просмотра"><button id="client-tab" type="button" aria-pressed="true">Витрина</button><button id="owner-tab" type="button" aria-pressed="false">Заказы кондитера</button></nav>
+<section id="client">
+ <div id="menu" tabindex="-1">
+  <div class="section-head"><div><p class="section-kicker">КОЛЛЕКЦИЯ</p><h2>Выберите свой вкус</h2></div><p>Три разных начинки, один праздничный стол.</p></div>
+  <div id="products" class="products" aria-label="Торты"></div>
+ </div>
+ <div class="box checkout" id="pickup" tabindex="-1">
+  <div class="pick-intro"><p class="section-kicker">САМОВЫВОЗ · БРЕСТ</p><h2>Когда заберёте?</h2><p class="muted">Выберите день и время. Когда лимит на день исчерпан, новые заказы на него закрываются.</p>
+   <div id="choice" class="choice"><img id="choice-photo" src="forest.webp" alt="" loading="lazy"><div><span>Вы выбрали</span><strong id="choice-name">Зимний лес</strong></div></div>
+  </div>
+  <div class="pick-form"><div id="dates" class="dates" aria-label="Дата самовывоза"></div>
+  <form id="order"><label for="slot">Время самовывоза</label><select id="slot"><option value="12:00">12:00</option><option value="15:00">15:00</option><option value="18:00">18:00</option></select>
+  <div class="total"><span>Итого</span><strong id="total"></strong></div><button id="submit" type="submit">Оформить тестовую заявку</button></form>
+  <p class="muted fine">Демо: без оплаты и контактных данных.</p>
+  <div id="confirmation" class="ticket" hidden><p>ТЕСТОВЫЙ ПРЕДЗАКАЗ</p><strong id="ticket-title"></strong><span id="ticket-description"></span></div></div>
+ </div>
+</section>
+<aside id="quick-order" aria-label="Выбранный торт" hidden><div><strong id="quick-name"></strong><span id="quick-price"></span></div><button id="go-pickup" type="button">К дате и времени</button></aside>
+<section id="owner" hidden><div class="box"><h2>Заказы кондитера</h2><p class="muted">Дневной лимит общий для всех вкусов. Отмена заявки снова освобождает место.</p><div id="capacity" class="caps"></div><h3>Тестовые заявки</h3><div id="journal"></div><button class="light" type="button" id="reset">Сбросить демо</button></div></section>
+<p id="notice" role="status" hidden></p>
+<footer><strong>Сахар и снег</strong><span>Демо. Тестовые заявки остаются в вашем браузере.</span></footer></main>
+<script type="module" src="demo.mjs"></script></body></html>
