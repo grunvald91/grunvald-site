@@ -1,17 +1,18 @@
-import {createJoinery} from './joinery.js?v=diag';
+import {book as fittings} from './catalog.js?v=rev63';
+import {createJoinery} from './joinery.js?v=rev63';
 let inspection='',joinery;
-import {spec,studio} from './studio.js?v=diag';
-import {infrastructure} from './services.js?v=diag';
-import {data as systems} from './systems.js?v=diag';
+import {spec,studio} from './studio.js?v=rev63';
+import {infrastructure} from './services.js?v=rev63';
+import {data as systems} from './systems.js?v=rev63';
 let engineering, layer='interior', opened=false, focusId='';
-import {addContact} from './ambient.js?v=diag';
-import {finish,lit} from './finish.js?v=diag';
+import {addContact} from './ambient.js?v=rev63';
+import {finish,lit} from './finish.js?v=rev63';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {softwareRenderer} from './software.js?v=diag';
+import {softwareRenderer} from './software.js?v=rev63';
 import {twoFingerDelta} from './gesture.js?v=touch-1';
-import {createFitout} from './fitout.js?v=diag';
+import {createFitout} from './fitout.js?v=rev63';
 
 const $=id=>document.getElementById(id);
 const stage=$('stage'),photo=$('photo'),msg=$('status'),labels=$('labels'),controls=$('rightControls');
@@ -106,7 +107,7 @@ finish(hall,'hall',strip);
 const loader=new GLTFLoader();
 function model(name){
  if(assets.has(name))return assets.get(name);
- const p=loader.loadAsync(SRC+name+'.glb?v=diag').then(({scene})=>{
+ const p=loader.loadAsync(SRC+name+'.glb?v=rev63').then(({scene})=>{
   const entry={scene,over:[],roof:new Set()};
   const ceiling=/^Ceiling|Linear ceiling guide|Graphite lighting track|Recessed ceiling light|Black magnetic track|Dark ceiling rail|Ceiling line near window|Warm ceiling/i;
   const light=/warm continuous task lighting|return task lighting|ceiling line near window|recessed ceiling light|bed head lighting|low light under|warm ceiling|vanity perimeter lighting|floating vanity glow|linear ceiling guide|recessed plinth glow/i;
@@ -146,7 +147,20 @@ function model(name){
     const foot=o.geometry.boundingBox.min.x<2.61?.016:0;
     o.scale.y=(.115-foot)/.124;o.position.y=foot+.001*o.scale.y;
    }
-   if(/^Встроенная вытяжка|^Нижняя панель вытяжки|^Решётка вытяжки/.test(n))o.position.x=.078;
+   if(/^Встроенная вытяжка|^Нижняя панель вытяжки|^Решётка вытяжки/.test(n))o.position.x=.155;
+   if(/^(Четырёхконфорочная панель|Конфорка |Решётка конфорки)/.test(n)){
+     o.position.x=.077;
+     if(n.startsWith('Четырёх')){
+      const p=o.geometry.attributes.position;
+      o.geometry.computeBoundingBox();
+      const ctr=o.geometry.boundingBox.getCenter(new T.Vector3()),d=o.geometry.boundingBox.getSize(new T.Vector3());
+      for(let j=0;j<p.count;j++){
+       p.setX(j,ctr.x+(p.getX(j)-ctr.x)*.585/d.x);
+       p.setZ(j,ctr.z+(p.getZ(j)-ctr.z)*.510/d.z);
+      }
+      o.geometry.computeBoundingBox();
+     }
+   }
    if(/^Встроенная вытяжка/.test(n)){o.scale.y=.012/.071;o.position.y=1.638-1.653*o.scale.y;o.position.z=.049;}
    if(/^Нижняя панель вытяжки/.test(n))o.position.y=-.013;
    if(/^Решётка вытяжки/.test(n))o.position.y=-.016;
@@ -162,7 +176,7 @@ function model(name){
    if(/^Hall surveyed shell\.010$/.test(n)){o.visible=false;return;}
    if(/^Partition crossbar\.002/.test(n))o.position.y=.015;
    if(/^Фасад\.002|^Врезной профиль\.002|^Тумба кухни\.002/.test(n)){o.visible=false;return;}
-   if(/^Духовка корпус/.test(n))o.position.z=-.004;
+   if(name==='kitchen'&&/^(Духовка корпус|Ручка духовки|Стекло духовки|Дубовый корпус единого|Фасад единого|Антресоль единого|Фасад угловой|Фасад\.(001|003)|Врезной профиль\.(001|003))/.test(n)){o.visible=false;o.userData.replaced=true;return;}
    if(/^Непрерывный цоколь/.test(n))o.position.z=.04;
    if(/^Сплошная облицовка справа/.test(n)){
     o.scale.x=.048/.079;o.position.x=-4.14+4.132*o.scale.x;
@@ -253,9 +267,20 @@ function model(name){
     extra(-4.658,2.54,-3.978,.606,.02,.874,upperLacquer,true);
     extra(-5.687,2.54,-3.213,2.669,.02,.606,upperLacquer,true);
     extra(-5.69,.047,-3.112,2.66,.094,.33,trimHall);
-    extra(-5.818,.712,-3.219,.556,.064,.590,lacquer);
-    extra(-5.818,.404,-3.101,.556,.552,.36,gray);
-    extra(-5.818,.031,-3.382,.556,.062,.246,black);
+    // The accessible bays and appliance fronts come from the production draft.
+    for(const q of fittings.parts){
+      const drawer=q.module==='BASE-P'&&q.front;
+      const gas=q.module==='BASE-G'&&q.front;
+      const sink=q.module==='BASE-S'&&q.front;
+      const oven=q.module==='BASE-O';
+      const fridge=q.product==='FR';
+      if(!(drawer||gas||sink||oven||fridge))continue;
+      const [x,y,z,w,d,h]=q.box;
+      const mat=['frame','glass','machine'].includes(q.mat)?black:q.mat==='metal'?gray:lacquer;
+      const o=extra(3.1-(x+w/2)/1000,(z+h/2)/1000,-(y+d/2)/1000,w/1000,h/1000,d/1000,mat,z>1550);
+      o.name=(fridge&&q.front?'Фасад единого ':q.name+' ')+q.id;
+      if(drawer||gas||sink)o.userData.servicePanel=true;
+    }
     extra(-4.275,1.044,-5.125,.032,2.088,.904,trimHall,true);
 
   }
@@ -367,7 +392,7 @@ function syncControls(){
  const m=textures[mode];
  stage.dataset.view=mode;
  const cycle=!detail&&!!m[4]&&scenario===2&&lit.value&&!opened&&Object.keys(levels).length===0;
- const name=cycle?stillURL(form+'-'+mode):SRC+(detail?mode+'-'+detail:m[2])+'.jpg?v=diag';
+ const name=cycle?stillURL(form+'-'+mode):SRC+(detail?mode+'-'+detail:m[2])+'.jpg?v=rev63';
  const other=extraView[mode];
  $('additional').hidden=!ready||still||!other;
  if(other){
@@ -597,6 +622,7 @@ function syncSystems(){
  list.value=focusId;
  const p=list.value&&systems.nodes[list.value];
  $('summary').textContent=p?`${p.group} · этап ${p.phase} · ${p.basis} · ${p.low}–${p.high} BYN за единицу или комплект. Отметка ≈ ${p.p[2]} м. Габарит в мм · ${p.size}. ${p.service}`:'Нажмите на цветную точку или выберите её в списке.';
+ if(p?.cost==='lightE'&&p.layer!=='light')$('summary').textContent='Уже в смете C-Economy · без доплаты. '+p.service;
  if(p?.layer==='light')$('summary').textContent=activeGroups(p.id).map(([k,g])=>{
    const tape=spec.lines.filter(s=>s.g===k&&s.forms.includes(form)).reduce((n,s)=>n+s.tape,0);
    const fixtures=spec.lines.filter(s=>s.g===k&&s.forms.includes(form)&&s.fixture);
@@ -691,7 +717,7 @@ if(interfaceOn){
    focusId=id;refreshSystems();
  },true);
 }
-const stillURL=name=>'evening/'+name+'.jpg?v=diag';
+const stillURL=name=>'evening/'+name+'.jpg?v=rev63';
 function compare(view){
  const target=$('comparison');target.replaceChildren();
  for(const button of document.querySelectorAll('[data-shot]')){
@@ -733,7 +759,7 @@ if(interfaceOn){
  $('product').onchange=e=>inspect(e.target.value);
  $('tourMode').onclick=()=>{if(inspection)inspect('')};
  $('where6').onclick=()=>{const v=joinery.room();inspect('');resetDemo();layer='interior';select(v)};
- for(const [k,n] of Object.entries({BR:'Шкафы над кроватью',BASE:'Кухонный угол',HALL:'Прихожая'}))figure($('pieces6'),'P-'+k,n+' · эскиз');
+ for(const [k,n] of Object.entries({overview:'Вся квартира',service:'Доступ к баку',BR:'Шкафы над кроватью',BASE:'Кухонный угол',HALL:'Прихожая'}))figure($('pieces6'),['overview','service'].includes(k)?k:'P-'+k,n+' · эскиз');
  figure($('pieces6'),'diagonal','Санузел · выбранная расстановка 45°');
  for(const [k,n] of Object.entries({desk:'Рабочее место','kitchen-kitchen':'Зона подготовки'}))figure($('details'),'E-'+k,'C-Economy · '+n);
 }

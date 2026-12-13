@@ -1,39 +1,10 @@
 import * as T from 'three';
-import {book} from './catalog.js';
+import {book} from './catalog.js?v=rev63';
 const $=id=>document.getElementById(id);
 const xyz=([x,y,z])=>new T.Vector3(3.1-x*.001,z*.001,-y*.001);
 const delta=([x,y,z])=>new T.Vector3(-x*.001,z*.001,-y*.001);
-// The 06.1 panel list is archived. These boxes describe only the approved layout.
-function layout62(){
- const b=structuredClone(book),p=b.products.WET;
- b.parts=b.parts.filter(q=>q.product!=='WET');
- const boiler=b.products.BOIL;
- boiler.box[1]-=710;
- for(const q of b.parts)if(q.product==='BOIL')q.box[1]-=710;
- for(const id of boiler.modes)b.moves[id].pivot[1]-=710;
- Object.assign(p,{front:'-X',box:[6600,2950,0,640,1400,2070],modes:['hatch','extract','access'],
-  note:'Санузел 45°. Столешница 1400 мм. Путь выноса проверен до коридора при открытой двери. Секции, фурнитуру, опоры и стоимость уточнить после обмера.'});
- function part(box,front=false,move='',color='#e5e2dc',mat=''){
-  b.parts.push({product:'WET',box,front,move,color,mat});
- }
- part([6715,2950,888,525,720,32]);
- part([6600,3670,888,640,680,32]);
- part([6630,4330,0,610,20,888]);
- part([7172,2970,1140,28,1350,930],false,'','#86908f');
- for(const y of [2956,3644])part([6760,y,242,470,16,644]);
- part([6760,2972,242,470,672,16]);
- for(const z of [243,561])part([6730,2957,z,20,702,314],true,'access');
- part([6785,3100,775,315,400,112],false,'','#faf9f2');
- part([6880,3005,300,230,155,430],false,'','#41948d','tech');
- part([6658,3690,0,512,600,850],false,'extract','#f7f6f1');
- part([6620,3797,210,38,386,386],false,'hatch','#343b3c');
- b.moves.hatch={label:'Люк стиральной машины',axis:'z',pivot:[6620,3797,403],shift:[0,0,0],angle:-90};
- b.moves.extract={label:'Вынос машины до коридора',pivot:[0,0,0],shift:[-970,970,0],angle:0};
- b.moves.access={label:'Снятие панелей тумбы',pivot:[0,0,0],shift:[-320,0,0],angle:0};
- return b;
-}
 export function createJoinery(camera,orbit,render,planUrl){
- const book=layout62();
+
  const scene=new T.Scene(),group=new T.Group();
  scene.background=new T.Color('#353737');scene.add(group);
  const lamp=new T.DirectionalLight('#fff0d6',2.24);lamp.position.set(3,6,-3);
@@ -74,7 +45,7 @@ export function createJoinery(camera,orbit,render,planUrl){
    if(target==='extract'&&['extract','hatch'].includes(q.move)){
     o.position.add(delta([-970*Math.min(2*t,1),970*Math.max(2*t-1,0),0]));
    }else if(m&&q.move===target){
-    const pivot=xyz(m.pivot),axis=m.axis==='x'?new T.Vector3(-1,0,0):new T.Vector3(0,1,0),angle=m.angle*t*Math.PI/180;
+    const pivot=xyz(m.pivot),axis=m.axis==='x'?new T.Vector3(-1,0,0):new T.Vector3(0,1,0),angle=-m.angle*t*Math.PI/180;
     o.rotateOnAxis(axis,angle);
     o.position.sub(pivot).applyAxisAngle(axis,angle).add(pivot).addScaledVector(delta(m.shift),t);
    }
@@ -91,8 +62,7 @@ export function createJoinery(camera,orbit,render,planUrl){
   const chosen=book.parts.filter(q=>scope==='all'||q.product===id||scope==='set'&&data[q.product].room===p.room);
   const a=[0,1,2].map(j=>Math.min(...chosen.map(q=>q.box[j])));
   bounds=a.concat(a.map((x,j)=>Math.max(...chosen.map(q=>q.box[j]+q.box[j+3]))-x));
-  for(const q of chosen){
-   const [x,y,z,w,d,h]=q.box;
+  for(const q of chosen)for(const [x,y,z,w,d,h] of q.solids||[q.box]){
    const geo=new T.BoxGeometry(w/1000,h/1000,d/1000);
    const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color:q.color,roughness:.72}));
    mesh.add(new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:'#3c382f',transparent:true,opacity:.46})));
@@ -108,11 +78,6 @@ export function createJoinery(camera,orbit,render,planUrl){
   $('money').textContent=Math.round(p.cash).toLocaleString('ru')+' BYN';
   $('sheet6').href='06/drawings.html#'+id;
   $('sheet6').textContent='Чертёж и деталировка';
-  if(p.room==='wet'){
-   $('sheet6').href='06/angle.html';$('sheet6').textContent='Выбранная планировка';
-   $('money').textContent='Уточнить';
-   if(id==='WET')$('capacity').textContent='Уточнить';
-  }
   $('comment6').textContent=p.note;
   $('where6').textContent='Интерьер · '+({bed:'спальня',entry:'гостиная',wet:'санузел',hall:'прихожая',kitchen:'кухня'})[p.room];
   pose();fit();

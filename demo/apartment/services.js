@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {data} from './systems.js?v=diag';
+import {data} from './systems.js?v=rev63';
 // Геометрия P4 в координатах обмера. В локальной системе Three ось Y направлена вверх.
 export function infrastructure(scene,items){
  const base=new T.Group(); base.name='Инженерия • эскиз';base.position.x=3.1;base.rotation.y=Math.PI;scene.add(base);
@@ -40,19 +40,20 @@ export function infrastructure(scene,items){
    o.scene.traverse(m=>{
     if(!m.isMesh)return;
     const n=m.name.replaceAll('_',' ').replace(/([^0-9.])([0-9]{3})$/,'$1.$2');
-    if(cutouts.test(n))removed.push(m);
+    if(cutouts.test(n)||m.userData.replaced){removed.push(m);return;}
+    if(m.userData.servicePanel)panels.push(m);
     if(/^Матовые фасады|^Под фасадом|^Фасад угловой$|^Фасад тумбы$|^Профиль ящика тумбы|^(Фасад|Врезной профиль)\.(003|001)$|^(Нижний фасад верхнего шкафа|Фасад антресоли)\.001$/.test(n)){
      m.userData.original=m.visible;panels.push(m)
     }
    });
    for(const m of removed){m.removeFromParent();o.over=o.over.filter(q=>q!==m)}
  }
- recess('E7',8.34,3.213,.419,.58,.606,.65,ivory);
+ recess('E7',8.3575,3.213,.419,.515,.606,.65,ivory);
  recess('E14',8.355,3.213,2.09,.61,.606,.88);
  box('E14','блок питания',8.34,3.004,2.296,.26,.124,.082,steel,.01);
  box('E14','полка',8.35,3.19,2.245,.55,.49,.02,grey);
  // Газовая секция открыта спереди после снятия экрана. Нет трассы к вымышленному стояку.
- recess('GAS',9.35,3.213,.419,.30,.606,.65,ivory);
+ recess('GAS',9.3665,3.213,.419,.303,.606,.65,ivory);
  for(const z of [.16,.57])for(let i=0;i<4;i++)cover(box('GAS','условная перфорация',9.35,3.541,z+i*.011,.186,.002,.004,steel));
  for(const z of [.24,.58])pipe('GAS','опора',[9.35,2.928,z],[9.35,3.29,z],.007,steel);
  pipe('GAS','образец доступного участка',[9.35,3.29,.21],[9.35,3.29,.614],.013,steel);
@@ -62,10 +63,10 @@ export function infrastructure(scene,items){
  for(const s of [-1,1]){
   const y=3.25+s*.313;
   box('B1','боковина',4.883,y,1.828,.326,.018,1.254,grey,.003);
-  const door=box('B1','створка',5.057,3.25+s*.155,1.829,.018,.305,1.246,ivory,.004);
-  hinge(door,5.067,3.25+s*.307,s<0?1:-1);
+  const door=box('B1','створка',5.057,3.2495+s*.1555,1.829,.018,.304,1.246,ivory,.004);
+  hinge(door,5.066,3.2495+s*.3075,s<0?1:-1);
  }
- box('B1','верхний добор',4.883,3.25,2.467,.326,.643,.024,grey,.003);
+ box('B1','верхний добор',4.883,3.25,2.464,.326,.644,.018,grey,.003);
  box('B1','монтажная плоскость',4.729,3.25,1.955,.018,.36,.67,steel);
  box('B1','ID 50 V · 433×853×257',4.8665,3.25,1.9565,.257,.433,.853,'#edece8',.068);
  box('B1','панель',4.995,3.25,1.787,.011,.133,.178,ink,.005);
@@ -140,7 +141,7 @@ export function infrastructure(scene,items){
   }else face('клавиша',0,0,.009,.058,.061,.006,grey);
  }
  for(const id of ['S1','S2','S3','S4','S13']){
-  const [x,y,z]=data.nodes[id].p;box(id,'контакт',x,y,z,.055,.042,.016,ivory,.004);
+  const [x,y,z]=data.nodes[id].p;box(id,'контакт',x,y,z,.055,id==='S2'?.020:.042,.016,ivory,.004);
  }
  for(const x of [.36,2.735])box(x<1?'L9':'L10','свет ниши',x,.31,1.114,.35,.041,.012,led);
  box('L13','ночной свет',.714,1.719,.136,.012,.65,.025,led);
@@ -173,7 +174,7 @@ export function infrastructure(scene,items){
     if(o.parent!==base&&section)o.visible=false;
    }
    for(const o of panels)o.visible=!open&&(!section||o.userData.point==='W1'||o.userData.point==='GAS'||!(o.name.includes('шкафа')||o.name.includes('антресоли')));
-   for(const [p,s] of moving)p.rotation.y=s*1.52*(+open);
+   for(const [p,s] of moving)p.rotation.y=s*1.55334*(+open);
    for(const [key,obj] of routes)obj.visible=(k===key||k==='all'||k==='water'&&key==='hot')&&mode!=='room';
    for(const o of pins){
      const n=data.nodes[o.userData.point];o.visible=(k==='all'||k===n.layer)&&(['whole','cut'].includes(mode)||n.room===({entry:'r',room:'r',bed:'r',wet:'b',kitchen:'k',hall:'h'})[mode]);
