@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {book} from './catalog.js?v=rev63';
+import {book} from './catalog.js?v=rev64';
 const $=id=>document.getElementById(id);
 const xyz=([x,y,z])=>new T.Vector3(3.1-x*.001,z*.001,-y*.001);
 const delta=([x,y,z])=>new T.Vector3(-x*.001,z*.001,-y*.001);

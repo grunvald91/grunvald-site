@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {spec} from './lighting-data.js?v=rev63';
+import {spec} from './lighting-data.js?v=rev64';
 export {spec};
 const keyOf={'Комната':'room','Кухня':'kitchen','Санузел':'bath','Коридор':'hall'};
 const xyz=([x,y,z])=>new T.Vector3(3.1-x,z,-y);

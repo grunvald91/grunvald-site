@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <title>Светлый графит · мебель и свет в 3D</title>
-  <link rel="stylesheet" href="./ui.css?v=rev63">
+  <link rel="stylesheet" href="./ui.css?v=rev64">
   <script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js","three/addons/":"./vendor/examples/jsm/"}}</script>
 </head>
 <body>
@@ -29,8 +29,8 @@
 </svg>
 <main>
   <header class="mast">
-    <div><p class="kicker">06.3 &nbsp; / &nbsp; Мебель и свет</p><h1>Светлый графит</h1></div>
-    <nav><a href="06/angle.html">Санузел 45°</a><a href="#gallery">Сравнение</a><a href="06/drawings.html">Чертежи</a><a href="#project">Смета</a><a href="06/review.html">Отчёт</a></nav>
+    <div><p class="kicker">06.4 &nbsp; / &nbsp; Воздух и свет</p><h1>Светлый графит</h1></div>
+    <nav><a href="climate.html">Микроклимат</a><a href="06/angle.html">Санузел 45°</a><a href="#gallery">Сравнение</a><a href="06/drawings.html">Чертежи</a><a href="#project">Смета</a><a href="06/review.html">Отчёт</a></nav>
   </header>
   <section class="viewer" aria-label="Интерактивный просмотр квартиры">
     <div id="workspace6"><button id="tourMode" aria-pressed="true">Интерьер и свет</button><button id="furnMode" aria-pressed="false">Мебель · 13 изделий</button></div>
@@ -45,8 +45,10 @@
       <button type="button" data-view="wet" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-bath"/></svg><span>Санузел</span></button>
       <button type="button" data-view="hall" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-hall"/></svg><span>Коридор</span></button>
     </nav>
+<div class="airnav"><button class="action" id="airToggle">Вентиляция и микроклимат</button> <a href="climate.html">Расчёты и цены</a> · <a href="survey64.html">Обследование</a></div>
+<div id="air64" hidden><select id="weather" aria-label="Режим вентиляции"></select> <span id="result64"></span><div id="legend64"></div>Стрелки условны · без CFD. Галочка подтверждает только видимое отверстие. Координаты проверить.</div>
 <div class="workshop"><div class="model">    <div id="stage" class="stage">
-      <img id="photo" src="graphite/whole.jpg?v=rev63" alt="Общий вид квартиры">
+      <img id="photo" src="graphite/whole.jpg?v=rev64" alt="Общий вид квартиры">
       <span id="status" role="status" aria-live="polite">Загружаю 3D-модель…</span>
       <div id="labels"></div><canvas id="drawing" hidden aria-hidden="true"></canvas>
     </div>
@@ -98,7 +100,7 @@
     <button class="action" id="restoreLight">Вернуть настройки сценария</button></details>
         <div class="systems">
       <label>Слой<select id="layer">
-        <option value="interior">Интерьер</option><option value="power">Электрика</option><option value="water">Водоснабжение</option><option value="waste">Канализация</option><option value="gas">Газоснабжение</option><option value="air">Вентиляция</option><option value="light">Освещение</option><option value="smart">Умный дом</option><option value="all">Все коммуникации</option>
+        <option value="interior">Интерьер</option><option value="power">Электрика</option><option value="water">Водоснабжение</option><option value="waste">Канализация</option><option value="gas">Газоснабжение</option><option value="air">Вентиляция и микроклимат</option><option value="light">Освещение</option><option value="smart">Умный дом</option><option value="all">Все коммуникации</option>
       </select></label>
       <label>Осмотр<select id="service">
         <option value="">Выбрать узел</option><option value="boiler">Бойлер</option><option value="manifold">Арматура ХВС</option><option value="valve">Кран газа</option><option value="panel">Электрощит</option><option value="network">Сетевой шкаф</option>
@@ -129,14 +131,15 @@
     <h2>Санузел · 45°</h2>
     <p>Выбран сдвиг инсталляции на 24 см к раковине. Слева от входа душевая 85 × 80 см со скосом, справа столешница 140 см над машиной и тумбой. Проём сохранён. Размеры и монтаж требуют проверки.</p>
     <div class="links6"><a class="action" href="06/angle.html">План и сравнение</a><a class="action" href="?view=wet&amp;detail=wc">Унитаз в 3D</a><a class="action" href="?view=wet&amp;item=WET">Вынос машины</a><a class="action" href="06/survey.html">Сети и замеры</a></div>
-    <h2>13 изделий · 06.3</h2>
-    <p>Своя сборка 14 639,83 BYN. Изготовление под ключ 18 776–30 702 BYN. Свет, инженерия и сантехника отдельно в сводной смете. Все размеры до обмера предварительные.</p>
-    <div class="links6"><a class="action" href="06/drawings.html">13 чертежей и сборка</a><a class="action" href="06/cutting.html">Карты раскроя</a><a class="action" href="06/estimate-draft.xlsx">Ведомость и смета XLSX</a><a class="action" href="06/review.html">Проверки и цены</a><a class="action" href="06/stage6-draft.zip">Blender и спецификация</a></div>
+    <h2>13 изделий · 06.4</h2>
+    <p>Своя сборка 14 694,95 BYN. Изготовление под ключ 18 777–30 701 BYN. Свет, инженерия и сантехника отдельно в сводной смете. Все размеры до обмера предварительные.</p>
+    <div class="links6"><a class="action" href="06/drawings.html">13 чертежей и сборка</a><a class="action" href="06/cutting.html">Карты раскроя</a><a class="action" href="06/estimate-draft.xlsx">Ведомость и смета XLSX</a><a class="action" href="06/review.html">Проверки и цены</a></div>
+    <div class="links6" id="downloads"><a class="action" download href="tour-offline.zip">Тур одним HTML · ZIP</a><a class="action" download href="graphite-06.4-offline.zip">Тур, расчёты и журнал · ZIP</a></div>
     <h2>Освещение</h2>
     <div class="links6"><a class="action" href="06/review.html">C-Economy · 6 064,12 BYN</a><a class="action" href="06/survey.html#calc">Проверить поддон</a></div>
     <p>20,213 м профиля, четыре блока питания. Свет зеркала в экономичном варианте сосредоточен над раковиной. Освещённость рассчитана отдельно от рендеров.</p>
     <div class="links6"><a class="action" href="plans.html">10 инженерных планов</a><a class="action" href="06/survey.html#measure">Лист замеров</a></div>
-    <div class="links6" id="downloads"><a class="action" download href="tour-offline.zip">Тур одним HTML · ZIP</a><a class="action" download href="graphite-06.3-offline.zip">Полный комплект · ZIP</a></div>
+
   </section>
   <div class="below">
     <article><p class="small-caps">Проект</p><h2>Что в этой версии</h2><p>Спальня за дымчатым стеклом, Г-образная кухня, совмещённый санузел и шкаф-купе. В жилой комнате и коридоре тёплые линии на потолке, на кухне подсвечена столешница, в санузле зеркало и тумба. Балкон пока черновой.</p></article>
@@ -149,5 +152,5 @@
   <p>Остальные размеры и монтажные узлы предварительные. Перенос проёма, совмещение санузла, газ, вентиляция, электрика, гидроизоляция, крепления и сервисные зазоры требуют проверки. Это визуализация, не рабочие чертежи.</p></details>
   <noscript><p>Для интерактивного режима нужен JavaScript. <a class="action" href="graphite/concept.jpg">Посмотреть лист концепции</a></p></noscript>
 </main>
-<script type="module" src="./viewer.js?v=rev63"></script>
+<script type="module" src="./viewer.js?v=rev64"></script>
 </body></html>

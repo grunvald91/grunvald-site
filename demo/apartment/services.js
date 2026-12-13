@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {data} from './systems.js?v=rev63';
+import {data} from './systems.js?v=rev64';
 // Геометрия P4 в координатах обмера. В локальной системе Three ось Y направлена вверх.
 export function infrastructure(scene,items){
  const base=new T.Group(); base.name='Инженерия • эскиз';base.position.x=3.1;base.rotation.y=Math.PI;scene.add(base);
@@ -162,6 +162,11 @@ export function infrastructure(scene,items){
  for(const [id,p] of Object.entries(data.nodes)){
   const ball=new T.Mesh(new T.SphereGeometry(.044,10,8),new T.MeshBasicMaterial({color:data.colors[p.layer],transparent:true,depthTest:false,depthWrite:false}));
   ball.position.copy(vec(p.p));ball.userData.point=id;ball.renderOrder=501;ball.layers.set(1);base.add(ball);pins.push(ball)
+ }
+ // Indicative EMM envelope at each intake, quantity subject to window survey.
+ for(const [id,x,y] of [["V1",.024,4.76],["V6",10.106,4.51]]){
+  box(id,"EMM · примерка",x,y,2.13,.046,.402,.027,ivory,.005);
+  box(id,"Щель",x+(id==="V1"?1:-1)*.022,y,2.137,.004,.36,.004,ink);
  }
  let layer='interior',opened=false;
  function show(mode,k=layer,open=opened,choose=''){

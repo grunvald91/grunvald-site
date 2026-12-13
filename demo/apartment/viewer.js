@@ -1,18 +1,19 @@
-import {book as fittings} from './catalog.js?v=rev63';
-import {createJoinery} from './joinery.js?v=rev63';
+import {setupAir,infoAir,drawAir} from './climate.js?v=rev64';
+import {book as fittings} from './catalog.js?v=rev64';
+import {createJoinery} from './joinery.js?v=rev64';
 let inspection='',joinery;
-import {spec,studio} from './studio.js?v=rev63';
-import {infrastructure} from './services.js?v=rev63';
-import {data as systems} from './systems.js?v=rev63';
+import {spec,studio} from './studio.js?v=rev64';
+import {infrastructure} from './services.js?v=rev64';
+import {data as systems} from './systems.js?v=rev64';
 let engineering, layer='interior', opened=false, focusId='';
-import {addContact} from './ambient.js?v=rev63';
-import {finish,lit} from './finish.js?v=rev63';
+import {addContact} from './ambient.js?v=rev64';
+import {finish,lit} from './finish.js?v=rev64';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {softwareRenderer} from './software.js?v=rev63';
+import {softwareRenderer} from './software.js?v=rev64';
 import {twoFingerDelta} from './gesture.js?v=touch-1';
-import {createFitout} from './fitout.js?v=rev63';
+import {createFitout} from './fitout.js?v=rev64';
 
 const $=id=>document.getElementById(id);
 const stage=$('stage'),photo=$('photo'),msg=$('status'),labels=$('labels'),controls=$('rightControls');
@@ -107,7 +108,7 @@ finish(hall,'hall',strip);
 const loader=new GLTFLoader();
 function model(name){
  if(assets.has(name))return assets.get(name);
- const p=loader.loadAsync(SRC+name+'.glb?v=rev63').then(({scene})=>{
+ const p=loader.loadAsync(SRC+name+'.glb?v=rev64').then(({scene})=>{
   const entry={scene,over:[],roof:new Set()};
   const ceiling=/^Ceiling|Linear ceiling guide|Graphite lighting track|Recessed ceiling light|Black magnetic track|Dark ceiling rail|Ceiling line near window|Warm ceiling/i;
   const light=/warm continuous task lighting|return task lighting|ceiling line near window|recessed ceiling light|bed head lighting|low light under|warm ceiling|vanity perimeter lighting|floating vanity glow|linear ceiling guide|recessed plinth glow/i;
@@ -392,7 +393,7 @@ function syncControls(){
  const m=textures[mode];
  stage.dataset.view=mode;
  const cycle=!detail&&!!m[4]&&scenario===2&&lit.value&&!opened&&Object.keys(levels).length===0;
- const name=cycle?stillURL(form+'-'+mode):SRC+(detail?mode+'-'+detail:m[2])+'.jpg?v=rev63';
+ const name=cycle?stillURL(form+'-'+mode):SRC+(detail?mode+'-'+detail:m[2])+'.jpg?v=rev64';
  const other=extraView[mode];
  $('additional').hidden=!ready||still||!other;
  if(other){
@@ -409,7 +410,7 @@ function syncControls(){
  for(const b of tabs)b.setAttribute('aria-pressed',String(b.dataset.view===mode));
  photo.hidden=ready&&!still;
  if(r)r.domElement.hidden=!ready||still;
- controls.hidden=!ready||still;labels.hidden=!ready||still||mode!=='whole';
+ controls.hidden=!ready||still;labels.hidden=layer==='air'||!ready||still||mode!=='whole';
  $('fixtureDetail').hidden=!ready||still||!['kitchen','wet','hall'].includes(mode);
  $('fixtureDetail').textContent=detail===mode?'Общий ракурс':{kitchen:'Мойка крупно',wet:'Раковина крупно',hall:'Шкаф крупно'}[mode]??'Детали';
  $('fixtureDetail').setAttribute('aria-pressed',String(detail===mode));
@@ -606,6 +607,7 @@ function lightNames(id){return activeGroups(id).map(([,g])=>g.name).join(' / ')}
 function syncSystems(){
  if(!interfaceOn)return;
  const list=$('device'),active=layer!=='interior';
+ infoAir(layer==='air'&&!still&&!inspection);
  $('layer').value=layer;
  $('service').value=Object.hasOwn(serviceViews,detail)?detail:'';
  $('openTech').textContent=opened?'Закрыть шкафы':'Открыть шкафы';
@@ -638,6 +640,14 @@ function drawSystems(){
  const g=canvas.getContext('2d');g.scale(2,2);
  const project=p=>{const q=p.project(camera);return [(q.x+1)*w/2,(1-q.y)*h/2,q.z]};
  hitPoints=[];
+ if(layer==='air'){
+  drawAir(g,p=>project(v(3.1-p[0],p[2],-p[1])));
+  for(const pin of engineering.pins)if(pin.visible){
+   const [x,y,z]=project(pin.getWorldPosition(v()));
+   if(Math.abs(z)<=1)hitPoints.push({x,y,z,id:pin.userData.point});
+  }
+  return;
+ }
  if(!demo){
   g.setLineDash([6,4]);g.lineWidth=1.8;
   for(const [key,line] of engineering.routes)if(line.visible){
@@ -684,6 +694,11 @@ function resetDemo(){
  demo=null;$('demo').value='';$('event').textContent='';
 }
 if(interfaceOn){
+ setupAir(refreshSystems);
+ $('airToggle').onclick=()=>{
+  resetDemo();focusId='';layer=layer==='air'?'interior':'air';
+  select(layer==='air'?'cut':mode);
+ };
  const control=$('layer'),view=$('service');
  if([...control.options].some(o=>o.value===query.get('layer')))layer=query.get('layer');
  opened=query.get('open')==='1';
@@ -717,7 +732,7 @@ if(interfaceOn){
    focusId=id;refreshSystems();
  },true);
 }
-const stillURL=name=>'evening/'+name+'.jpg?v=rev63';
+const stillURL=name=>'evening/'+name+'.jpg?v=rev64';
 function compare(view){
  const target=$('comparison');target.replaceChildren();
  for(const button of document.querySelectorAll('[data-shot]')){

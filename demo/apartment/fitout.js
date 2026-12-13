@@ -132,7 +132,11 @@ export function createFitout(){
  for(const [z,top] of [[.103,work-.004],[work+.003,splitZ-.002]]){
   box(K,'Фасад единого гарнитура',columnX+.0025,bodyY,z,endX-columnX-.005,door,top-z,front,.003);
  }
- box(K,'Единая линия антресоли над пеналом',columnX+.0025,bodyY,splitZ+.003,endX-columnX-.005,door,crownZ-splitZ-.006,front,.003);
+ box(K,'Единая линия антресоли над пеналом',columnX+.0025,bodyY,splitZ+.003,endX-columnX-.005,door,crownZ-splitZ-.066,front,.003);
+ for(const z of [.02,crownZ-.066]){
+  box(K,'FR · теневая решётка',9.54,planeY-.002,z,.56,.003,.06,'darkOak');
+  for(let i=0;i<5;i++)box(K,'FR · ламель',9.54,planeY+.002,z+.005+i*.012,.56,.003,.003,front);
+ }
  box(K,'Непрерывная верхняя планка',backX,bodyY,crownZ,endX-backX,door,.020,front);
  box(K,'Непрерывный цоколь',backX,planeY-.075,.011,endX-backX,.035,.080,'darkOak',.004);
  box(K,'Цоколь углового модуля',planeX-.075,planeY,.011,.035,.88,.080,'darkOak',.004);

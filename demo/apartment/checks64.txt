@@ -1,0 +1,31 @@
+06.4 · 13.12.2026 · цифровая проверка · без допуска к монтажу
+База 06.3 · c0a7339. 13 изделий. Габариты FR сохранены, пересчитаны дно, две полки, верхний фасад и две решётки.
+PASS 288 positions, consistent JSON/Three.js. Stale revision, unidentified hardware, changed machining, short stock, rotation, missing board, kerf rejected
+PASS closed boxes, 219 obstacles, 35 volumes, 39 motion sweeps x 101; CONDITIONAL move separately [['M12', 'M14'], ['M12', 'M15'], ['M17', 'M28'], ['M18', 'M22'], ['M19', 'M23'], ['M20', 'M22'], ['M21', 'M23'], ['M26', 'M29'], ['M27', 'M30'], ['hatch', 'extract'], ['M36', 'M39']]
+WC elbows 560/680, rising and knees OK. Axis to glass 410.1, 850 rejected
+Basin, laundry, 181 hatch and 195 extraction states OK
+Shower free estimate 517.1, rotation 500x310, 101 fold states
+420 entry side-on True shut from inside True
+460 entry side-on True shut from inside True
+500 entry side-on True shut from inside True
+550 entry side-on True shut from inside True
+PASS tank, driver access, kitchen, WET
+PASS cut replay, 199 boards, 22 sheets, 13 drawings, 13 renders, cash and lighting totals
+PASS 560x16 and 614x18 samples, too narrow case rejected. L2 not tested. No production release.
+320 report, cutting, drawings within viewport
+360 report, cutting, drawings within viewport
+1220 report, cutting, drawings within viewport
+29 air balances, 192 surface scenarios, 5 cost alternatives OK
+360 risk, log, export, 3D, four modes, width, no page errors OK
+1280 risk, log, export, 3D, four modes, width, no page errors OK
+06 | all boxes, 39 product frames, 2 assembly frames, 14 cameras OK, 16 tour cameras available
+Climate 1 ['Зима · 105+35 → 90+50']
+Climate 2 ['Лето · 105+35 → 90+50']
+Climate 3 ['Ночь · 105+35 → 90+50']
+Climate 4 ['Душ · 135+35 → 90+80']
+YAML + Jinja syntax OK. Notifications only.
+Повторно открыт Blender 4.3.2. Три сцены. 14 участков, отдельный слой без стрелок в обычном интерьере.
+Автономная выдача. Chromium без внешней сети, сценарии душа, извлечения машины и слоёв на 320, 360, 1160 px. Протестированы разметка и сценарии ZIP через локальную подстановку файлов, прямой запуск file:// на этой машине ограничен. Реальный смартфон не испытывался.
+Визуально проверены скриншоты тура и мобильных форм. Исправлены перекрытие канала FR, привязка V4, сохранение третьей сцены и комментарий в JPEG.
+Публичный экспорт проверен по списку файлов, локальным ссылкам, метаданным и контрольным строкам.
+Не проверены в натуре тяга, состав стены, температура, газовый проект, стоимость монтажа, мощность ввода и работа HA с приборами. Контрольные редакции норм и акты требуются. Решения условны.

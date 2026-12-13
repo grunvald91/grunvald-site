@@ -1,0 +1,71 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>Обследование · 06.4</title>
+<style>
+*{box-sizing:border-box}body{max-width:1120px;padding:0 4% 5em;margin:auto;background:#f6f5f0;color:#233533;font:16px/1.6 system-ui}nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 42px;border-bottom:1px solid #becbc6;padding-bottom:15px}a{color:#145f58;text-underline-offset:4px}small{color:#94512f;letter-spacing:.1em;font-weight:650}h1,h2{font:normal clamp(32px,5vw,58px)/1.07 Georgia;letter-spacing:-.03em;margin:12px 0 24px}h2{font-size:clamp(26px,3vw,35px);border-top:1px solid #93ada6;padding-top:24px;margin-top:48px}p,li{max-width:84ch;overflow-wrap:anywhere}blockquote{margin:18px 0;background:#e2ece6;border-left:4px solid #19645a;padding:3px 20px}.scroll{overflow:auto;max-height:58vh}table{border-collapse:collapse;font:14px/1.45 system-ui;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px;white-space:nowrap;border-bottom:1px solid #d5dad4}tr:nth-child(even){background:white}th,tr:first-child{position:sticky;top:0;background:#214641;color:white}label{display:block;margin:10px 0}textarea,input,button,select{max-width:100%;font:inherit;border:1px solid #97ada6;border-radius:6px;padding:8px}textarea{width:100%}button{background:#1b504b;color:white;cursor:pointer}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}.grid label{display:grid}summary{cursor:pointer;font-weight:bold}output{color:#873c1a} @media print{.scroll{max-height:none;overflow:visible}td{font:8pt Arial;white-space:normal;padding:3px}nav,button{display:none}}
+</style>
+<nav><a href="index.html?view=cut&amp;layer=air">3D · Воздух</a><a href="climate.html">Расчёты</a><a href="climate.xlsx">Смета XLSX</a><a href="survey64.html">Обследование</a><a href="06/drawings.html#FR">Пенал</a><a href="checks64.txt">Проверки</a></nav>
+<small>СВЕТЛЫЙ ГРАФИТ　 /　06.4　 /　ЭСКИЗ</small><h1>Обследование</h1>
+<blockquote><strong>Без открытого пламени.</strong> Не снимайте элементы газового оборудования и не создавайте разрежение для опыта. При запахе газа выйдите и звоните 104 снаружи. Проверку одновременных режимов поручите специалистам.</blockquote>
+<p>Журнал хранится в этом браузере. Экспортируйте копию перед сменой устройства. Не вписывайте адрес, контакты и персональные данные. Фотографии держите отдельно, записывайте только номера кадров. Сайт не отправляет записи.</p>
+<h2>01　Карта осмотра</h2>
+<div id="items"></div>
+<h2>02　Дневник на 7–14 дней</h2>
+<p>Синхронизируйте часы, сравните приборы рядом 30 минут. Запись T, RH и CO₂ каждые 5 минут логгером. Первые 2 дня обычное безопасное пользование, затем сравнить ночи с открытым и закрытым DIV, дни работы, готовку, душ и сушку. Повторить зимой и летом. Вручную отмечать утро, вечер, пики, до события, через 15, 30, 45 и 60 минут. Отмечать погоду, ветер, дождь и состояние окон. Не отключать обязательную вентиляцию.</p>
+<p>S10 около 1,26 м за перегородкой, S5 на 1,32, S6 около 1,52 вне брызг. Дополнительно прибор у стола. Контактно измерять углы за кроватью и купе, откосы, порог балкона, стык пола и потолка. На блестящих поверхностях ИК-показания ненадёжны. На мокрой стене отмечать контур с линейкой и датой, запах, изменение после осадков. Не вскрывать конструкции.</p>
+<form id="log"><div class="grid">
+<label>Дата и время<input name="time" type="datetime-local" required></label>
+<label>Место<input name="zone" required placeholder="S5 / S6 / откос"></label>
+<label>Температура, °C<input type="number" step=".1" min="-40" max="60" name="t"></label>
+<label>Влажность, %<input type="number" step=".1" min="1" max="100" name="rh"></label>
+<label>CO₂, ppm<input type="number" min="0" name="ppm"></label>
+<label>Поверхность, °C<input type="number" step=".1" name="surface"></label>
+<label>Улица, °C<input type="number" step=".1" name="outside"></label>
+<label>Расход по акту, м³/ч, «−» обратно<input type="number" step=".1" name="flow"></label>
+</div><label>Люди, событие, окна, двери, режим, фото<textarea name="comment"></textarea></label>
+<button>Записать</button> <output id="saved"></output></form>
+<div class="scroll"><table id="history"></table></div>
+<h2>03　Запросы специалистам</h2>
+<p><strong>ЖКХ и исполком.</strong> Просим предоставить схему шахт, этажные подключения, сечения и высоты, сведения о дефектах, оголовке, последней очистке и актах по каждому каналу. Как сохранить два выхода при объединении? Просим проект и акт утепления 2025 года, материал, толщины, узлы откосов, балкона и перекрытий, условия гарантии. Как согласовать фрезеровку окон, наружные отверстия, козырьки, конденсат и проходки? Кто отвечает за протечки и обследование?</p>
+<p><strong>Вентиляция.</strong> Просим измерить расход и знак балометром либо по сетке скоростей с учётом площади и поправок, перепады давления, шум у подушки и струю. Для V3, V4, V7 одновременно указать модель и поверку прибора, погоду, ветер, температуру, открытые и закрытые двери и створки, пассивный и рабочий режимы, остановку и оттайку. Дать кривую сети, влияние на соседей и заключение о допустимости побуждения. Повторить после ремонта и в другой сезон.</p>
+<p><strong>Газовая служба.</strong> Просим подтвердить проект четырёх конфорок, окно, дверь и живое сечение, приток при остановке оборудования, пригодность каналов, расстояния, зонт, совместимость с вентилятором и ПВУ, необходимость отсечки, типы и размещение CH4 и CO. Просим указать действующие пункты и оформить результаты письменно.</p>
+<label>Номера актов, ответы, дефекты и повторный замер<textarea id="answers"></textarea></label>
+<button id="export">Скачать журнал JSON</button> <label>Восстановить копию с заменой записей <input id="restore" type="file" accept=".json"></label>
+<script>
+const $=id=>document.getElementById(id),key='air-survey-64',topics=[
+'V4 · кухня у плиты. Общий кадр и крупно, видимая ширина × высота, до угла и потолка, пересечение с UP',
+'V3 · ванная. Осмотреть над стиральной машиной, дверью, у потолка, найти и измерить решётку',
+'V7 · туалет. Осмотреть над инсталляцией, у технического шкафа, сфотографировать отдельно',
+'V1, V6 и балкон. Профиль, приточные щели, уплотнения, запотевание, откосы и створки',
+'V2, V8, V9 и DIV. Чистая ширина и щель над финишным полом в трёх точках, живое сечение и порог',
+'W1–W7. Углы, швы, наружные следы с земли, за диваном, BR, FR и HALL, верх и низ радиаторов',
+'Осмотр воды. Под мойкой и машиной, бойлер, сифон, потолок и плинтус. Отметить дату и контур',
+'Получены акты и расходы зимой и летом. Сверить каждый выход, фото и условия испытания'];
+let state={items:topics.map(title=>({title,done:false,note:''})),rows:[],answers:''};
+function save(){try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='Сохранено · '+state.rows.length}catch{$('saved').textContent='Хранилище недоступно, скачайте JSON'}}
+function show(){
+ $('history').replaceChildren();
+ const row=values=>{const tr=$('history').insertRow();for(const v of values)tr.insertCell().textContent=v};
+ row(['Время','Зона','°C','RH','ppm','Стена','Улица','м³/ч','Событие']);
+ for(const r of state.rows.slice().reverse())row(Array.from(new FormData($('log')).keys(),k=>r[k]??''));
+}
+function draw(){
+ $('items').replaceChildren();$('answers').value=state.answers;
+ topics.forEach((title,i)=>{
+ const item=state.items[i],l=document.createElement('label'),c=document.createElement('input'),t=document.createElement('textarea');
+ c.type='checkbox';c.checked=item.done;t.value=item.note;t.placeholder='мм, кадр, состояние или «не найдено»';t.setAttribute('aria-label',title);
+ c.onchange=()=>{item.done=c.checked;save()};t.oninput=()=>{item.note=t.value;save()};
+ l.append(c,' '+title);$('items').append(l,t);
+ });show()
+}
+function restore(v){
+ if(v.items?.length!==topics.length||!v.items.every(x=>typeof x.note==='string')||!Array.isArray(v.rows)||!v.rows.every(x=>x&&typeof x.time==='string'))throw Error();
+ state=v;draw()
+}
+try{if(localStorage.getItem(key))restore(JSON.parse(localStorage.getItem(key)))}catch{$('saved').textContent='Проверьте резервную копию'}
+draw();
+$('answers').oninput=e=>{state.answers=e.target.value;save()};
+$('log').onsubmit=e=>{e.preventDefault();state.rows.push(Object.fromEntries(new FormData(e.target)));save();show();e.target.reset()};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='survey64.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('restore').onchange=async e=>{try{const file=e.target.files[0];if(file&&confirm('Заменить журнал данными из файла?')){restore(JSON.parse(await file.text()));save()}}catch{alert('Файл не распознан')}};
+</script>
+
+</html>

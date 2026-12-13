@@ -1,4 +1,4 @@
-import {shader,uniforms} from './studio.js?v=rev63';
+import {shader,uniforms} from './studio.js?v=rev64';
 import * as T from 'three';
 export const lit={value:1};
 const matte=color=>new T.MeshBasicMaterial({color,side:T.DoubleSide});

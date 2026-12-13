@@ -266,3 +266,9 @@ body.inspection :is(.tabs,.scene-footer,.tune,.simulation,.systems,#info,#studio
 @media(max-width:980px){#forms{grid-template-columns:repeat(4,minmax(0,1fr))}#forms small{display:none}#forms button{text-align:center}#forms b{float:none;display:block;margin:auto;background:none;border:none;height:auto;color:inherit}}
 @media(max-width:700px){#forms{grid-template-columns:repeat(2,minmax(0,1fr))}#forms b{display:inline;margin-right:5px}#workspace6 button{font-size:.82rem}#pick6 label{flex:1 0 100%}#pick6 #where6{width:100%;min-height:36px}#comparison,#prices{grid-template-columns:1fr}#joinery{padding:4px}#joinery .kicker{margin:5px 0}.read6{margin:6px 0 12px}#joinery strong{margin:5px 0}}
 #scope6{margin-top:12px;width:100%}
+.airnav{margin:8px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.airnav a{color:inherit}
+#air64{background:#f5f3ed;color:#34383a;padding:10px 14px;font-size:14px;border-radius:10px;margin-bottom:8px;line-height:1.55}
+#air64 select{font:inherit;background:#234843;color:white;padding:6px;border-radius:6px}
+#legend64 span{white-space:nowrap;margin-right:8px;font-weight:600}
+body.inspection :is(#air64,.airnav){display:none}
