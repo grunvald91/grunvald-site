@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Светлый графит · Санузел без переноса входа</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1230px;padding:24px clamp(12px,4vw,48px) 55px;background:#f6f4ee;color:#273936;font:16px/1.48 system-ui}a{color:#10665c;text-underline-offset:4px}nav,header,.keys,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}header{justify-content:space-between;font-size:14px}small{font-size:12px;letter-spacing:.08em;font-weight:650;color:#895b38}h1,h2{font:normal clamp(31px,4vw,53px)/1.07 Georgia;letter-spacing:-.03em;margin:24px 0 14px}h2{font-size:clamp(24px,3vw,31px);margin:8px 0 13px}p{max-width:88ch;margin:0 0 14px}nav{margin:21px 0 14px}button{border:1px solid #aeb8b2;border-radius:10px;font:600 15px system-ui;color:#26443e;background:none;padding:11px 15px;cursor:pointer}button[aria-pressed=true],#run{background:#1b5850;border-color:#1b5850;color:white}main{display:grid;grid-template-columns:1.75fr 1fr;gap:16px;align-items:start}article,aside{border-radius:18px;padding:18px;background:white;min-width:0}aside{background:#e2ece6;padding:22px}aside p:last-child{margin-bottom:0}svg{display:block;width:100%;margin:12px auto}svg text{text-anchor:middle;dominant-baseline:middle;font:600 85px system-ui;fill:#253d3a}svg .note{fill:#815339;font-size:74px}svg .light{fill:white}svg .sub{font-size:66px}hr{border:none;border-top:1px solid #b3c6be;margin:17px 0}.row{margin-top:12px}input{flex:1;min-width:68px;accent-color:#175c53}#status{font-size:14px;margin:12px 0 0;min-height:44px}#run{width:128px}.keys button{padding:9px 12px;font-size:14px}footer{margin-top:26px}li{margin:9px 0}ul{padding-left:22px;max-width:85ch}.links{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0}#print{display:none}.big{font:32px Georgia;color:#175c53}[hidden]{display:none!important}
+@media(max-width:850px){main{display:block}aside{margin-top:12px}article{padding:10px}body{font-size:15px}button,.keys button{font-size:13px;padding:10px 8px;flex:1 1 auto}nav,.keys{gap:5px}.links{gap:10px}header{font-size:13px}h1{margin-top:15px}#run{flex:0 0 95px}}
+figure{margin:0}figure img{display:block;width:100%;border-radius:16px}figcaption{font-size:13px;margin:9px 0 0;color:#51605e}#preview{display:grid;grid-template-columns:1.75fr 1fr;gap:20px;align-items:center;margin-bottom:26px}#preview h2{margin-top:0}#note{margin:16px 0 18px;font-size:15px;max-width:90ch}.row button{flex:none}
+svg text{font-size:70px}svg .note{font-size:62px}svg .sub{font-size:55px}.dim{font-size:65px;fill:#9d4c20}
+@media screen and (max-width:560px){svg text{font-size:96px}svg .note,svg .sub{font-size:78px}svg .dim{font-size:84px}#pic svg{margin:0 auto}#pic{margin:0 -4px}}
+@media(max-width:850px){#preview{display:block}#preview h2{margin-top:18px}#preview{margin-bottom:15px}#preview figcaption{font-size:12px}nav button{flex:1 1 32%}}
+@media print{#print img{width:156mm;display:block;margin:10mm auto}section svg{width:141mm}section h2{font-size:21pt}section p{font-size:10pt}section{break-inside:avoid}#preview{display:none!important}}
+</style></head>
+<body>
+<header><a href="entry.html">← Варианты с переносом двери</a><small>СВЕТЛЫЙ ГРАФИТ · ЭСКИЗ</small></header>
+<p><a href="angle.html">Выбранная планировка · душевая у входа и унитаз под 45° →</a></p>
+<h1>Архив · Санузел без переноса входа</h1>
+
+<div id="preview">
+<figure><a href="split.jpg"><img src="split.jpg" alt="Вид со стороны прихожей. Слева унитаз и душевая, справа длинная тумба с раковиной и стиральной машиной"></a>
+<figcaption>Эскиз в Blender. Для обзора убрана только передняя стена. Условные материалы и оборудование.</figcaption></figure>
+<div><small>ПРЕЖНИЙ ПРОЁМ · 810 ММ</small><h2>Две стороны, проход в центре</h2>
+<p>Слева у входа унитаз, над ним резерв для бойлера 50 л. Дальше душевая 90 × 80 см со складными створками внутрь. Справа общая столешница 140 см над машиной и тумбой.</p>
+<p>Перед раковиной до стекла 109,5 см. Перед закрытым люком до унитаза 123,4 см. Можно стоять прямо у зеркала. Сетевой шкаф у входа остаётся на месте.</p>
+<a href="split-draft.pdf">Рендер и планы в PDF</a></div>
+</div>
+<h2>Что будет с проходом на кухню</h2>
+<p>На плане прихожая внизу, кухня справа. Переключите тип двери или проверьте, как открыть люк и вынести машинку. Кнопка «Показать» запускает движение с начала.</p>
+<nav><button data-mode="slide">Раздвижная</button><button data-mode="swing">Распашная</button><button data-mode="wash">Загрузка белья</button><button data-mode="move">Вынос машины</button></nav>
+<main><article><div id="pic"></div><div class="row"><button id="run">Показать</button><input id="pos" type="range" min="0" max="100" step="1" value="100" aria-label="Степень открытия или ход машины"></div><p id="status"></p></article>
+<aside id="copy"></aside></main>
+<footer><h2>Где остаются ограничения</h2>
+<ul>
+<li><b>Глубина санузла.</b> По плану 1540 мм. Если наружный габарит душевой вдоль стены 800 мм, для унитаза остаётся 740 мм. При расположении по центру это 370 мм от оси до стекла и до стены. От края сиденья шириной 365 мм до стекла около 188 мм. Нужна проверка локтей и посадки с учётом отделки, профилей и фактического прибора. При глубине душевой 900 мм осталось бы всего 640 мм под унитаз.</li>
+<li><b>Дверь.</b> Сравниваются два предположения о механизме одного и того же проёма. Проверить чистую ширину, крепление направляющей, стопоры, безопасное отпирание снаружи, утопленную ручку, вентиляцию и звукоизоляцию. Уплотнение раздвижной двери может быть хуже. Проверить правила перепланировки и допустимый тип открывания.</li>
+<li><b>Тумба.</b> Глубина у чаши 525 мм, над машинкой 640 мм. Чаша 400 × 315 мм, место для подноса 400 × 320 мм. При верхе 920 мм, толщине 32 мм и высоте техники 850 мм остаётся 38 мм сверху. Уточнить размеры по паспорту. Вес столешницы не передавать на машину.</li>
+<li><b>Инженерия.</b> Ось унитаза примерно на 90 мм ближе к коридору относительно условной точки D2. Настоящая врезка и положение стояка неизвестны. Прежняя трасса душевой D1 отклонена. Для нового расположения проверить сифон, уклон, высоту поддона, гидроизоляцию, крепление бойлера и обслуживание. Перепроверить подводки справа, электрические зоны, питание машины, защиту воды и доступ к арматуре. Не переносить стояк.</li>
+</ul>
+<p id="note">Эскиз проверен в предварительном контуре 2560 × 1540 мм. Сохраняется совмещённый вариант при условии согласования. Нужен обмер после уточнения отделки. Основной тур и смета не изменены.</p>
+<div class="links"><a href="split-draft.pdf">Скачать PDF</a><a href="entry.html">Боковой вход из прихожей</a><a href="washer.html">Другие варианты мебели</a><a href="../?view=wet">Основной тур</a></div>
+</footer>
+<div id="print"></div>
+<script>
+const $=id=>document.getElementById(id);
+const rect=(x,y,w,h,fill='#eeeae3',r=0,st='none',sw=6)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"/>';
+const text=(x,y,t,c='',a=0)=>'<text class="'+c+'" transform="translate('+x+' '+y+') rotate('+a+')">'+t+'</text>';
+const path=(d,c='#345653',w=9,dash='',fill='none')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" fill="'+fill+'"/>';
+const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const dark='#293f3c',teal='#1c746a',tan='#bc6b37';
+function at(route,t){
+ const [a,b,c]=route;
+ if(!c)return a.map((n,j)=>n+t*(b[j]-n));
+ return t<.42?a.map((n,j)=>n+t/.42*(b[j]-n)):b.map((n,j)=>n+(t-.42)/.58*(c[j]-n))
+}
+const route=[[1900,810],[930,810],[930,1780]];
+const views={
+ slide:['Проход около 92 см','Полотно 870 мм с нахлёстом по 30 мм сдвигается вправо на 850 мм со стороны коридора. На участке стены 960 мм до угла остаётся 80 мм для уточнения узла.','Рыжим отмечены выключатель R13 и датчик S9. Они мешают движению полотна. В проекте их потребуется перенести за пределы хода двери. Вылет с направляющей принят 70 мм, ручка утоплена.'],
+ swing:['Проход около 25 см','Пример с петлями слева и открыванием наружу. При 90° полотно 790 мм почти перекрывает путь на кухню. Закрытая дверь оставляет 98,7 см до шкафа.','Вход со стороны обувной зоны убирает эту помеху, но требует нового проёма и решения для сетевого шкафа. Ночью путь проходил бы через место, где снимают обувь.'],
+ wash:['Перед люком 123 см','До края унитаза при закрытом люке 1234 мм. Если люк выступает на 386 мм, до унитаза по ширине остаётся 848 мм. Петля со стороны раковины. Загружать можно со стороны двери.','При выборе машины проверить ход люка, доступ к фильтру, место для корзины и возможность присесть. Кран и соединения нужны в доступной соседней секции.'],
+ move:['Вынос без разворота','Сначала выдвигаем машину из-под столешницы на 970 мм, затем перемещаем боком в коридор. При габарите 600 × 550 мм и проёме 810 мм номинально остаётся по 130 мм с боков.','Проверен только выход в коридор. До заказа учесть коробку, порог, выступы, шланги, хват руками и габариты конкретной модели. Машину предварительно отключают от коммуникаций.']
+};
+function plan(mode,t){
+ const swing=mode==='swing',move=mode==='move',wash=mode==='wash';
+ let p=rect(-140,1640,2790,987,'#f2ede4')+rect(0,0,2560,1640,'#e7efec');
+ for(const w of [[-90,-80,2690,80],[-90,0,90,1540],[2520,0,80,1540],[-90,1540,890,100],[1610,1540,990,100],[2570,1640,65,140]])p+=rect(...w,dark);
+ p+=text(1260,-148,'2 560 мм')+text(-157,770,'1 540 мм','',-90);
+ p+=rect(45,2627,2531,460,'#ded8cc',14)+path('M55 2670H2560 M890 2670V3087 M1730 2670V3087','#a2998a',7)+text(1310,2880,'Шкаф-купе');
+ p+=rect(0,0,900,800,'#c7ddd9')+rect(110,126,550,48,dark,14)+path('M0 792H892V0',teal,16)+path('M892 20L600 245L892 470',teal,9,'20 14')+text(410,430,'Душ')+text(410,550,'90 × 80 см');
+ p+=rect(0,890,150,560,'#c1cdc8')+rect(150,987.5,516,365,'white',155,dark)+rect(237,1030,374,280,'#e7efec',136)+text(454,1170,'WC');
+ p+=path('M0 848H346V1492H0','#899594',7,'22 14')+text(97,1170,'50 л','sub',-90);
+ p+=path('M690 800H778M734 800V1540M690 1540H778',tan,7)+text(812,1170,'74 см','dim',-90);
+ p+=path('M1995 70H2520V1470H1880V790H1995Z','#b5b4aa',7,'','#fffdf9')+rect(2065,220,315,400,'#ecf2f1',55,'#acb8b2')+circle(2220,420,17,dark)+path('M2450 420H2300',dark,24);
+ if(move||wash){
+  if(move)p+=path('M2175 1110H1205V2080 M1120 2000L1205 2080L1290 2000',teal,16,'35 16');
+  const [x,y]=at(route,move?t:0);
+  p+='<g transform="translate('+x+' '+y+')">'+rect(0,0,550,600,teal,16)+text(275,245,'Машина','light sub')+text(275,360,'60 × 55','light')+'</g>';
+  if(wash)p+=path('M1900 1303A386 386 0 0 1 1514 917',tan,8,'18 16')+'<g transform="translate(1900 917) rotate('+(90+90*t)+')">'+rect(0,0,386,25,tan)+'</g>';
+ }else{
+  p+=path('M1900 810H2450V1410H1900Z','#81958b',8,'25 18')+rect(2060,880,320,400,'#e8ddcc',24);
+  for(const a of [[2130,965,42,teal],[2270,1038,64,tan],[2180,1186,45,dark]])p+=circle(...a);
+  p+=text(1978,1100,'Машина','sub',-90)+text(1290,408,'109,5 см')+path('M918 495H1965M938 468L911 495L938 522M1945 468L1972 495L1945 522',teal,8)+text(1370,1100,'123,4 см');
+ }
+ if(swing){
+  p+=path('M1598 1587A790 790 0 0 1 808 2377',tan,9,'20 20')+'<g transform="translate(808 1587) rotate('+90*t+')">'+rect(0,-16,790,32,tan)+'</g>'+circle(808,1587,27,dark);
+  if(t===1)p+=text(810,2500,'25 см','dim');
+ }else{
+  p+=rect(770+850*(mode==='slide'?t:1),1658,870,52,teal,12);
+  if(mode==='slide')p+=rect(1748,1635,83,44,tan)+rect(1899,1635,83,44,tan)+text(1835,1810,'R13 · S9','note');
+ }
+ if(!move)p+=text(1200,1460,'81 см','sub');
+ p+=text(345,2150,'Прихожая')+text(2050,2150,'На кухню →');
+ if(!swing)p+=path('M2470 1710V2627M2435 1710H2505M2435 2627H2505',teal,8)+text(2560,2165,'91,7 см','',-90);
+ return '<svg viewBox="-230 -230 3100 3460" role="img" aria-label="'+views[mode][0]+'">'+p+'</svg>'
+}
+function copy(key){const [title,a,b]=views[key];return '<h2>'+title+'</h2><p>'+a+'</p><p>'+b+'</p>'}
+let mode,frame;
+function draw(){
+ const t=$('pos').value/100,a=t*Math.PI/2;
+ $('pic').innerHTML=plan(mode,t);
+ $('status').textContent={
+ slide:'Открыто около '+Math.max(0,Math.min(810,Math.round(850*t-30)))+' мм. До шкафа напротив полотна 917 мм.',
+ swing:Math.round(t*90)+'° · До шкафа около '+Math.round(Math.min(987,1040-790*Math.sin(a)-16*Math.cos(a)))+' мм без учёта ручки.',
+ wash:Math.round(t*90)+'° · Выступ люка около '+Math.round(386*Math.sin(a))+' мм.',
+ move:t<.42?'Выдвигаем из-под столешницы.':t<1?'Перемещаем боком через открытый проём.':'Машина в коридоре. До шкафа 247 мм.'
+ }[mode];
+}
+function stop(){cancelAnimationFrame(frame);frame=0;$('run').textContent='Показать'}
+function select(key){
+ stop();mode=Object.hasOwn(views,key)?key:'slide';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ $('copy').innerHTML=copy(mode);$('pos').value=mode==='move'?0:100;draw()
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{select(b.dataset.mode);if(location.protocol.startsWith('http'))history.replaceState(null,'','#'+mode)});
+$('pos').oninput=()=>{stop();draw()};
+$('run').onclick=()=>{
+ if(frame)return stop();
+ const start=performance.now();$('run').textContent='Стоп';
+ function step(now){const t=Math.min(1,(now-start)/(mode==='move'?4000:2300));$('pos').value=Math.round(t*100);draw();if(t<1)frame=requestAnimationFrame(step);else stop()}
+ frame=requestAnimationFrame(step)
+};
+select(location.hash.slice(1));
+$('print').innerHTML='<section><small>СВЕТЛЫЙ ГРАФИТ · ВАРИАНТ ДЛЯ ОБСУЖДЕНИЯ</small><h1>Санузел без переноса входа</h1><img src="split.jpg" alt="">'+document.querySelector('#preview div').innerHTML.split('<a ')[0]+$('note').outerHTML.replace('id="note"','')+'</section>'+['slide','swing','wash','move'].map((m,i)=>'<section><small>САНУЗЕЛ · '+(i+2)+' / 5 · ЭСКИЗ</small>'+plan(m,1)+copy(m)+'<p>'+document.querySelectorAll('footer li')[[1,0,2,3][i]].innerHTML+'</p></section>').join('');
+
+</script>
+<style>@media print{@page{size:A4;margin:13mm}body{padding:0;background:white}body>*{display:none!important}body>#print{display:block!important}section+section{break-before:page}section svg{width:128mm}section h1{font-size:27pt}}</style>
+</body></html>

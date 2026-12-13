@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Светлый графит · Поворот унитаза на 45°</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1210px;padding:24px clamp(13px,4vw,48px) 48px;background:#f6f4ee;color:#273936;font:16px/1.53 system-ui}a{color:#10665c;text-underline-offset:4px}header,.switch{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header{justify-content:space-between;font-size:14px}small{font-size:12px;letter-spacing:.08em;font-weight:650;color:#895b38}h1,h2,h3{font:normal clamp(31px,4.2vw,54px)/1.07 Georgia;letter-spacing:-.03em;margin:28px 0 14px}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:24px;margin-top:8px}p{max-width:80ch;margin:0 0 15px}img{width:100%;display:block;border-radius:13px}figure{margin:0}figcaption{font-size:14px;color:#51605e;padding:9px 0 2px}.view,.compare{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;align-items:center;margin-bottom:16px}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.trio article{background:#fff;padding:16px;border-radius:16px}article img{margin:18px 0}article p{font-size:15px;margin-bottom:3px}article:first-child{background:#deebe4}.switch{margin:16px 0}.switch label{cursor:pointer;border:1px solid #aeb8b2;border-radius:9px;padding:10px 16px;font-weight:600}.compare{display:none}.radio{position:absolute;width:1px;height:1px;opacity:0}
+#diag:checked~.switch [for=diag],#flat:checked~.switch [for=flat]{background:#1b5850;border-color:#1b5850;color:white}
+#diag:checked~.diag,#flat:checked~.flat{display:grid}
+#diag:focus-visible~.switch [for=diag],#flat:focus-visible~.switch [for=flat]{outline:3px solid #ad6837}
+footer{border-top:1px solid #bec7c0;margin-top:28px;padding-top:16px}footer p{font-size:14px}
+@media(max-width:800px){.trio,.view,.compare{grid-template-columns:1fr;gap:12px}body{font-size:15px}.switch label{font-size:14px;padding:10px}h1{margin-top:19px}}
+@media print{.compare{display:grid;break-inside:avoid}.trio{grid-template-columns:repeat(3,1fr)}article,.view{break-inside:avoid}header,.switch{display:none}}
+</style></head>
+<body>
+<header><a href="split.html">← Прежний вариант с душем в глубине</a><small>СВЕТЛЫЙ ГРАФИТ · ЭСКИЗ</small></header>
+<h1>Душ у входа, унитаз под 45°</h1>
+<div class="view">
+<figure><a href="angle-focus.jpg"><img src="angle-focus.jpg" alt="Вид сверху на диагональную инсталляцию и скошенное стекло душа"></a><figcaption>Вид сверху со стороны умывальника. Потолок и передняя стена убраны для обзора.</figcaption></figure>
+<div><small>ВЫБРАНО · 06.2</small>
+<h2>Сдвиг к раковине даёт место для ног</h2>
+<p>Если направить чашу из дальнего левого угла прямо к двери, сбоку окажется стекло душевой. Чаша с инсталляцией смещена на 24 см вправо вдоль дальней стены. Ось унитаза проходит параллельно скосу на расстоянии 41 см.</p>
+<p>Справа остаётся столешница 140 см над машиной и тумбой с раковиной. Вход сохраняется на прежнем месте.</p>
+<p><a href="../?view=wet&amp;detail=wc">Открыть в 3D →</a></p><a href="#compare">Сравнить два вида с одной камеры ↓</a></div>
+</div>
+<h2>Три положения в одном масштабе</h2>
+<p>Вход внизу. Пунктир показывает ось чаши, цветной отрезок идёт от оси до наружной грани ограждения. Фактическое расстояние от тела до стекла будет меньше. На каждом плане можно увеличить изображение нажатием.</p>
+<div class="trio">
+<article><small>01 · ВЫБРАНО · СДВИГ 24 СМ</small><h3>45° со сдвигом</h3>
+<a href="angle-plan.svg"><img src="angle-plan.svg" alt="41 см между осью и скосом"></a>
+<p>У стекла появляется больше места для коленей. Диагональный короб займёт часть дальней стены. Чаша окажется ближе к центру комнаты и будет обращена к входу.</p></article>
+<article><small>02 · БЕЗ СМЕЩЕНИЯ</small><h3>45° из угла</h3>
+<a href="corner-plan.svg"><img src="corner-plan.svg" alt="24 см между осью и скосом"></a>
+<p>При ширине чаши 36,5 см за её условным прямоугольным габаритом со стороны скоса остаётся около 6 см. Этот вариант я бы исключил.</p></article>
+<article><small>03 · ПРЯМАЯ УСТАНОВКА</small><h3>Вынос на 10 см</h3>
+<a href="straight-plan.svg"><img src="straight-plan.svg" alt="37 см от оси до прямого участка стекла"></a>
+<p>Глубина короба 25 см вместо 15 см. У спинки по 37 см от оси в обе стороны. Ближе к коленям стекло уходит в сторону. Проще короб и больше места в центре.</p></article>
+</div>
+<h2 id="compare">Вид от входа</h2>
+<input type="radio" class="radio" name="view" id="diag" checked>
+<input type="radio" class="radio" name="view" id="flat">
+<div class="switch"><label for="diag">45° со сдвигом</label><label for="flat">Прямо</label></div>
+<div class="compare diag"><a href="angle.jpg"><img src="angle.jpg" alt="Унитаз обращён к двери"></a><a href="angle-plan.svg"><img src="angle-plan.svg" alt="Поворот 45 градусов со сдвигом"></a></div>
+<div class="compare flat"><a href="straight.jpg"><img src="straight.jpg" alt="Унитаз обращён к раковине"></a><a href="straight-plan.svg"><img src="straight-plan.svg" alt="Прямая установка"></a></div>
+<h2>Что проверить до монтажа</h2>
+<p><b>Посадка.</b> Примерить выбранное положение с малярной лентой и стулом на высоте будущего сиденья. Проверить локти, колени и вставание, доступ к клавише, зазор до шкафа над головой. Разница между 37 и 41 см относится к разным участкам ограждения.</p>
+<p><b>Душ.</b> Внешний габарит 85 × 80 см со скосом 45 × 45 см. На наклонной стороне около 64 см до вычета профилей и складной двери. Возле косяка оставлено 5 см. Понадобится проверить чистый вход, возможность складывания внутрь, место для мытья и стоимость нестандартного стекла.</p>
+<p><b>Стиральная машина.</b> Проверены люк до 90° и вынос отключённой машины 60 × 55 см. Её выдвигают на 97 см и смещают боком в коридор. Между траекторией и крайним углом душа 8 см. Учесть выступы, шланги, ручки, порог и место для рук.</p>
+<p><b>Канализация и бойлер.</b> При перестановке унитаз удаляется от условного выпуска. Нужны привязки стояка, отметки отводов, проверка уклонов и доступа к ревизии. Для углового короба проверить опоры и крепления рамы. Над унитазом показан резерв под шкаф. Размещение и обслуживание бойлера 50 л требуют проверки по паспорту.</p>
+<p><b>Дверь в коридор.</b> Условно показана раздвижная створка в открытом положении. Необходимо решить вопрос с выключателем и датчиком на пути полотна. <a href="split.html">Сравнить способы открывания</a>.</p>
+<footer><p>Предварительный контур 256 × 154 см с учётом резерва 4 см справа. Общий санузел требует согласования. Выбранная расстановка внесена в общий тур. Монтажные размеры нужно подтвердить на месте.</p><a href="../?view=wet">Основной тур →</a></footer>
+</body></html>

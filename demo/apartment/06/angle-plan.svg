@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="800" viewBox="-140 -110 2800 2000">
+<rect x="-140" y="-110" width="2800" height="2000" fill="#fcfaf5"/>
+<polygon fill="#edeae3" points="0,0 2520,0 2520,1540 0,1540"/>
+<polygon fill="#273c3b" points="-70,-70 2590,-70 2590,0 -70,0"/>
+<polygon fill="#273c3b" points="-70,0 0,0 0,1640 -70,1640"/>
+<polygon fill="#273c3b" points="2520,0 2590,0 2590,1640 2520,1640"/>
+<polygon fill="#273c3b" points="0,1540 800,1540 800,1640 0,1640"/>
+<polygon fill="#273c3b" points="1610,1540 2520,1540 2520,1640 1610,1640"/>
+<polygon fill="#c6bdb0" points="0,0 860,0 170,690 0,690"/>
+<polygon fill="#bbdcd7" points="0,740 400,740 850,1190 750,1540 0,1540"/>
+<path d="M0 740H400L850 1190L750 1540" fill="none" stroke="#286763" stroke-width="16"/>
+<text x="327" y="1240" text-anchor="middle" fill="#213a39" font-family="DejaVu Sans" font-size="91" font-weight="bold">Душ</text>
+<text x="349" y="1360" text-anchor="middle" fill="#213a39" font-family="DejaVu Sans" font-size="78" font-weight="bold">85 × 80</text>
+<path d="M1995 70H2520V1470H1880V790H1995Z" fill="#fff" stroke="#9d968b" stroke-width="8"/><rect x="2065" y="220" width="315" height="400" rx="50" fill="#ecf1f0" stroke="#90a19b" stroke-width="8"/><path d="M2450 420H2300" stroke="#243d3c" stroke-width="30"/><circle cx="2210" cy="420" r="20" fill="#304643"/><rect x="1900" y="810" width="550" height="600" rx="20" stroke="#8e897e" stroke-dasharray="30 14" stroke-width="10" fill="#f3ede1"/>
+<text x="2175" y="1090" text-anchor="middle" fill="#213a39" font-family="DejaVu Sans" font-size="85" font-weight="bold">Машина</text>
+<text x="2175" y="1210" text-anchor="middle" fill="#213a39" font-family="DejaVu Sans" font-size="76" font-weight="bold">60 × 55</text>
+<g transform="translate(550 310) rotate(45)"><rect y="-182.5" width="516" height="365" rx="156" fill="white" stroke="#455150" stroke-width="9"/><rect x="64" y="-130" width="374" height="260" rx="125" fill="#e2ece9"/><path d="M-70 0H890" stroke="#637977" stroke-width="8" stroke-dasharray="27 16"/></g>
+<path d="M870.0 630.0L580 920" stroke="#147369" stroke-width="20"/><circle cx="870.0" cy="630.0" r="22" fill="#147369"/><circle cx="580" cy="920" r="22" fill="#147369"/>
+<text x="1510" y="345" text-anchor="middle" fill="#147369" font-family="DejaVu Sans" font-size="129" font-weight="bold">41 см</text>
+<text x="1510" y="455" text-anchor="middle" fill="#147369" font-family="DejaVu Sans" font-size="76" font-weight="bold">от оси</text>
+<text x="1510" y="550" text-anchor="middle" fill="#147369" font-family="DejaVu Sans" font-size="76" font-weight="bold">до стекла</text>
+<path d="M1610 1680H2490" fill="none" stroke="#237369" stroke-width="38"/>
+<text x="1205" y="1795" text-anchor="middle" fill="#213a39" font-family="DejaVu Sans" font-size="93" font-weight="bold">Вход 81 см</text>
+</svg>

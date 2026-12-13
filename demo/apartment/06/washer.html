@@ -1,0 +1,169 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Светлый графит · Раковина и столешница</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 4vw 45px;background:#f5f3ed;color:#243634;font:16px/1.5 system-ui;max-width:1230px}header{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:14px}a{color:#136960;text-underline-offset:4px}small{color:#815135;font-weight:650;letter-spacing:.08em}h1,h2{font:normal clamp(31px,4.4vw,55px)/1.07 Georgia;letter-spacing:-.032em;margin:.55em 0 .36em}h2{font-size:clamp(23px,3vw,34px)}p{max-width:82ch;margin:10px 0 16px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}button{border:1px solid #b2bcb5;background:none;border-radius:10px;padding:12px 16px;cursor:pointer;font:600 15px system-ui;color:#264543}button[aria-pressed=true],#run{color:#fff;background:#1a5550;border-color:#1a5550}main{display:grid;grid-template-columns:1.55fr 1fr;gap:2%;align-items:start}.plan,aside{background:white;border-radius:20px;padding:18px}aside{background:#e5ebe6;padding:23px}aside p:last-child{margin-bottom:0}svg{display:block;width:100%;height:auto}svg text{text-anchor:middle;font:600 60px system-ui;fill:#253d3a}svg .num{font-size:57px;fill:#89552c}svg .item{font-size:52px}svg .white{fill:white}svg .tiny{font-size:45px}#row{display:flex;gap:12px;align-items:center}#run{min-width:118px}input{flex:1;min-width:20px;accent-color:#1a5550}#status{font-size:14px;min-height:44px;margin:10px 0 0}.fig{font:normal 36px Georgia;color:#135952}#fact{font-size:14px}hr{border:none;border-top:1px solid #bccac4;margin:16px 0}footer{margin-top:30px;font-size:15px}li{margin:7px 0}ul{padding-left:20px}#paper{display:none}
+@media(max-width:780px){main{display:block}button{font-size:14px;padding:10px 12px}.plan{padding:10px}aside{margin-top:14px}body{font-size:15px;padding:15px 3.5vw}header{font-size:12px}.fig{font-size:30px}.tabs{gap:5px}}
+@media print{@page{size:A4 portrait;margin:13mm}body{background:white;padding:0;font:11pt/1.35 Arial}header,h1,main,footer,.tabs,body>p{display:none}#paper{display:block}section{break-before:page}section:first-child{break-before:auto}section svg{width:160mm;margin:auto}section h2{margin:7px 0;font-size:24pt}section p{max-width:none}section small{font-size:10pt}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+#hero{margin:18px 0 25px;display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:3%}
+#hero img{width:100%;display:block;border-radius:18px}#hero[hidden],#row[hidden],#surface[hidden]{display:none}
+#hero .fig{margin:8px 0 0}#hero .tray{font-weight:bold;color:#85502d}
+#hero a{display:block}#graphic{max-width:640px;margin:auto}
+#detail{background:#fffaf0;border-radius:12px;padding:8px 16px}
+#hero h2{margin-top:5px}.tabs button{flex:1 1 auto}
+#paper img{width:119mm;display:block;margin:4mm auto 3mm}
+#paper svg{width:148mm}#variants button[aria-pressed=true]{background:#1a5550}
+@media(max-width:780px){#hero{display:block}#hero div{padding:10px 6px 0}#hero .fig{font-size:26px}#hero p{margin:7px 0}#hero h2{font-size:26px}.tabs button{padding:10px 7px;font-size:13px}}
+@media print{#hero,#detail{display:none!important}section{break-inside:avoid}section p{font-size:10pt}#paper h2{font-size:19pt}#paper .cap{height:60mm;overflow:hidden}#paper .cap svg{width:93mm}#paper p{font-size:10pt;margin:6px 0}}
+</style></head><body>
+<header><a href="../?view=wet">← Текущий санузел в 3D</a><small>СВЕТЛЫЙ ГРАФИТ · ЭСКИЗ</small></header>
+<p><a href="angle.html">Выбранная планировка · душевая у входа и унитаз под 45° →</a></p>
+<h1>Архив · Раковина и столешница</h1>
+<p><a href="split.html">Сохранить проём · душ и унитаз напротив столешницы →</a></p>
+<p><a href="entry.html">Новая примерка · вход в санузел со стороны коврика →</a></p>
+<p>Две примерки со встроенной чашей. Сравните место для флаконов, подход к зеркалу и вынос машинки. Планировка в основном туре пока остаётся прежней.</p>
+<div class="tabs" id="variants"><button data-v="behind">Отдельная · 75 см</button><button data-v="shared">Общая · 125 см</button><button data-v="direct">Без столешницы</button><button data-v="base">Сейчас · 06</button></div>
+<div id="hero"></div>
+<div id="detail"><p>Смотрим от входа. На плане дальняя стена наверху, дверь внизу. Корпус машины показан зелёным в режиме загрузки и выноса. В новых вариантах он занимает 600 × 550 мм вместе с люком. Все размеры предварительные.</p></div>
+<main><div class="plan">
+<div class="tabs" id="modes"><button id="surface" data-m="top">У раковины</button><button data-m="hatch">Загрузка белья</button><button data-m="move">Вынос в коридор</button></div>
+<div id="graphic"></div><div id="row"><button id="run">Показать</button><input id="pos" type="range" min="0" max="100" value="100" aria-label="Ход люка или выдвижение машины"></div><p id="status" aria-live="polite"></p>
+</div><aside id="info"></aside></main>
+<footer><h2>Что проверить на месте</h2>
+<p>Основа — совмещённый санузел 2560 × 1540 мм этапа 6. Глубина взята по плану. Подтверждена только ширина прежнего туалета 770 мм. Проём 810 мм предварительный, его положение сохранено.</p>
+<ul><li>Замерить чистовые стены, выступы, порог, коробку, петли и чистый проход с открытой дверью. На схеме полотно полностью убрано из пути. За порогом до шкафа примерно 987 мм. Вынос проверяется только до коридора.</li>
+<li>Сверить полный габарит машинки, место для шлангов и ход люка по паспорту. Контур человека условный. Прикладывать шаблоны с корзиной, проверить приседание и доступ к фильтру. Перед выносом нужны безопасное отключение, слив и отсоединение шлангов.</li>
+<li>Использовать влагостойкую поверхность с герметичными вырезами. Отдельно проверить основание, монтажный шаблон чаши и доступ к сифону. Предварительная высота поверхности 920 мм. Уточнить её на примерке.</li><li>Проверить отметки канализации и поддона, отвод унитаза, места ввода и ревизии. Исходный отвод душа D1 не подошёл, здесь трассы не назначены. Перенос стояков не предусмотрен. Допустимость объединения требует подтверждения.</li>
+<li>Бойлер 50 л над инсталляцией остаётся условным. Нужны проверка основания и доступ для обслуживания. Проверить электробезопасность у душа, расположение питания и гидроизоляцию. Не полагаться только на стекло.</li></ul>
+<a href="washer-draft.pdf">Скачать планы и два рендера в PDF</a> · <a href="review.html#risks">Ограничения исходного проекта</a></footer>
+<div id="paper"></div>
+<script>
+const data={
+behind:{label:'За душевой',title:'Раковина слева от входа',front:1244,origin:[1910,40],size:[550,600],route:[[1910,40],[930,40],[930,1780]],angle:90,shower:[1670,670,850,850],sink:[0,765,460,750],basin:[98,815,315,400],tray:[80,1235,320,250],photo:'side',counter:'750 × 460 мм',space:'250 × 320 мм',concept:'Чаша смещена на 125 мм к унитазу. Со стороны двери останется широкая площадка для флаконов. Смеситель у стены, под чашей подвесная тумба. Стиральная машина за душевой, без общей плиты.',approach:[730,1035],approachNote:'Рядом с чашей остаётся место под поднос 25 × 32 см. Перед тумбой до стекла 1210 мм при закрытой душевой.',wc:[0,420,0],person:[1410,420],side:true,
+how:'Унитаз и шкаф бойлера сдвинуты в дальний левый угол вдоль той же стены. Раковина с зеркалом слева от входа. За душевой машинка смотрит люком влево, петля со стороны дальней стены.',
+move:'Выдвинуть в центр на 980 мм, затем сдвинуть боком через дверь. Разворачивать корпус не нужно. Поперёк проёма пройдут 550 мм.',
+risk:'При глубине 1540 мм после машинки 600 и душевой 850 останется 90 мм суммарно на отделку и зазоры. С кабиной 900 останется всего 40 мм. Общий верх с раковиной разделён. Вход в душ сбоку, со складыванием внутрь. Нужна проверка брызгозащиты и доступа к кранам вне ниши.'},
+shared:{label:'Общая столешница',title:'Раковина и машина в один ряд',front:920,origin:[850,70],size:[600,550],route:[[850,70],[850,1780]],angle:90,shower:[1670,670,850,850],sink:[1475,10,556,500],basin:[1495,140,400,315],tray:[980,155,400,320],photo:'shared',counter:'1250 × 640 / 525 мм',space:'400 × 320 мм',wc:[390,0,90],person:[1250,1030],approach:[1570,803],
+concept:'Стиральная машина слева под столешницей. Справа встроенная чаша с сифоном в соседней тумбе. Глубина меняется от 640 до 525 мм, чтобы не тянуться к зеркалу. Над машинкой можно поставить поднос и сложить полотенце.',
+approachNote:'Срез угла душевой 450 × 450 мм освобождает подход. Центр силуэта на 125 мм левее оси чаши. При прямом угле душа силуэт заходит на стекло. Проверить локти и наклон у зеркала на месте.',
+how:'Унитаз и шкаф бойлера в дальнем левом углу на дальней стене. Ось унитаза в 390 мм от левой стены. Вход в душ по диагонали, створки складываются внутрь. Конструкция душевой здесь отличается от прямоугольной.',
+move:'После отсоединения шлангов выдвинуть прямо в коридор. Ниша шириной 665 мм. Зазоры по сторонам 40 и 25 мм. До левого края проёма остаётся только 50 мм без учёта коробки и петель.',
+risk:'Столешница на независимых опорах. При верхе 920 мм и плите 32 мм до машины высотой 850 мм остаётся 38 мм сверху. Сверить паспорт, арматуру, крепление чаши и доступ к фильтру. Подход к чаше теснее, чем при отдельной тумбе.'},
+direct:{label:'Напротив входа',title:'Машинка по оси двери',front:920,origin:[905,70],size:[600,550],route:[[905,70],[905,1780]],angle:90,shower:[1670,670,850,850],sink:[0,970,320,500],wc:[530,0,90],person:[1300,1060],
+how:'Душ справа у входа. Инсталляция развёрнута к дальней стене, чаша смотрит на дверь. Слева от входа узкая раковина 500 × 320 мм. За душевой остаётся место под боковые полки с доступом из центра.',
+move:'Выдвинуть прямо в коридор через прежний проём. Машина проходит шириной 600 мм. Меньше манёвров при обслуживании.',
+risk:'Ось унитаза всего в 375 мм от боковины машинки. Узкая раковина выступает сбоку перед коленями. Проверить посадку, проход у чаши, новый отвод и опору бойлера. Старый общий верх под раковиной и над машинкой разделён.'},
+base:{label:'Исходный проект',title:'Стиральная машина слева',front:321.5,origin:[50,55],size:[590,516],route:[[50,55],[50,376.5]],angle:52,shower:[1621,42,900,904],sink:[870,70,520,560],wc:[0,1075,0],
+how:'В ревизии 06 под общей столешницей зарезервировано 590 × 516 мм. Унитаз находится перед люком. Душевая стоит справа в дальнем углу.',
+move:'На 321,5 мм передняя грань расчётного контура упирается в зону сиденья. Для выхода из ниши нужен ход минимум 516 мм. Не хватает 194,5 мм.',
+risk:'Открытие люка показано до 52° по модели этапа 6. Прямой вынос не подтверждён. Это ограничение расчётной компоновки, фактического обмера пока нет.'}
+};
+const $=s=>document.getElementById(s);
+const rr=(x,y,w,h,fill,r=0,st='#708581',sw=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+st+'" stroke-width="'+sw+'"/>';
+const txt=(x,y,t,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'">'+t+'</text>';
+const line=(d,stroke='#9c643f',sw=6,dash='')=>'<path d="'+d+'" stroke="'+stroke+'" fill="none" stroke-width="'+sw+'" stroke-dasharray="'+dash+'"/>';
+function at(p,t){
+ const [a,b,c]=p.route;
+ if(!c)return a.map((v,i)=>v+(b[i]-v)*t);
+ return t<.4?a.map((v,i)=>v+(b[i]-v)*t/.4):b.map((v,i)=>v+(c[i]-v)*(t-.4)/.6);
+}
+function plan(key,mode,t,print=false){
+ const p=data[key],base=key==='base',turn=p.side,loading=mode==='hatch',o=p.origin,[w,d]=p.size,[x,y]=at(p,loading?0:t);
+ const top=mode==='top',joint=key==='shared';
+ let s='<svg viewBox="-150 -180 2860 3015" role="img" aria-label="План санузла, вход внизу. '+p.title+'">';
+ s+=rr(0,0,2560,1540,'#f3f1ec',0,'none')+rr(0,1640,2560,987,'#f6f7f5',0,'none');
+ s+=line('M0 0H2560V1540H1610M800 1540H0V0','#354642',31)+rr(0,1540,800,100,'#354642',0,'none')+rr(1610,1540,950,100,'#354642',0,'none');
+ s+=txt(1280,-70,'2560 мм  ·  дальняя стена','num')+'<g transform="translate(-65 770) rotate(-90)">'+txt(0,0,'1540 мм','num')+'</g>';
+ s+=rr(0,2627,2560,145,'#deddd6',8,'none')+txt(1280,2720,'Шкаф прихожей','item');
+ s+=txt(410,2165,'Коридор','item')+txt(2090,1840,'Вход 810 мм','num')+line('M800 1660v65m810 -65v65M800 1692H1610','#b7895f',5);
+ let [a,b,r]=p.wc;
+ s+='<g transform="translate('+a+' '+b+') rotate('+r+')">'+rr(6,-280,144,560,'#b3b0a7',9)+rr(150,-182.5,516,365,'white',155)+rr(226,-128,355,256,'#e1e6e5',126)+txt(398,19,'WC')+'</g>';
+ let [j,k,l,h]=p.shower;
+ if(joint){
+  s+='<path d="M2120 670H2520V1520H1670V1120Z" fill="#d7e9e9" stroke="#4e8a92" stroke-width="9"/>'+line('M1670 1120L2120 670','#f3f1ec',16)+line('M1670 1120L1830 1110L1875 915M2120 670L2120 840L1930 875','#478087',9)+txt(2150,1180,'Душ')+txt(2150,1260,'850 × 850','item')
+ }else{
+ s+=rr(j,k,l,h,'#d7e9e9',10,'#4e8a92',9)+line('M'+(j+35)+' '+(k+35)+'l'+(l-70)+' '+(h-70)+'m0 -'+(h-70)+'l-'+(l-70)+' '+(h-70),'#bfd8d8',5);
+ s+=rr(j+60,k+h/2-89,l-120,190,'#d7e9e9',0,'none')+txt(j+l/2,k+h/2-8,'Душ')+txt(j+l/2,k+h/2+68,base?'≈ 900 × 900':'850 × 850','item');
+ if(!base)s+=line('M1670 815V1370','#f3f1ec',18)+line('M1670 815l120 100 -120 100M1670 1370l120 -100 -120 -100','#478087',10);
+ }
+ if(key==='direct')s+=rr(1860,50,650,540,'#e4ded2',20)+txt(2185,345,'Полки','item');
+ if(base)s+=rr(24,51,1591,642,'#e5e0d6',12)+txt(749,400,'W1','tiny');
+ let [u,v,f,g]=p.sink;
+ if(p.basin){
+  if(joint)s+='<path d="M790 0H2040V525H1470V640H790Z" fill="#dad3c8" stroke="#8a7f6f" stroke-width="7"/>'+rr(790,0,20,620,'#988d7f')+line('M1475 10V510','#988d7f',9);
+  else s+=rr(u,v,f,g,'#dad3c8',12);
+  const [bx,by,bw,bh]=p.basin;
+  s+=rr(bx,by,bw,bh,'white',44)+rr(bx+16,by+16,bw-32,bh-32,'#eff3f2',40)+'<circle cx="'+(bx+bw/2)+'" cy="'+(by+bh/2)+'" r="20" fill="#798888"/>';
+  s+=line(joint?'M1695 70V208':'M50 1015H170','#253d3a',23);
+  if(top){
+   const [tx,ty,tw,th]=p.tray;
+   s+=rr(tx,ty,tw,th,'#fcf1d8',22,'#ac793c',5);
+   for(const [a,b,r,col] of [[.25,.25,32,'#9b6641'],[.56,.31,31,'#889888'],[.8,.29,29,'#c9b191'],[.32,.68,39,'#3f514e']]){
+    const x=tx+tw*a,y=ty+th*b;
+    s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/><circle cx="'+x+'" cy="'+y+'" r="13" fill="#363839"/>'
+   }
+   if(joint)s+=line('M850 65V620H1450V65Z','#277f73',6,'22 11')+txt(1150,574,'Машина снизу','tiny');
+   else s+=rr(...o,w,d,'#24665e',20)+txt(2185,370,'Машина','white');
+   const [cx,cy]=p.approach;
+   s+='<g transform="translate('+cx+' '+cy+') rotate('+(joint?-90:180)+')"><ellipse rx="170" ry="240" fill="#dac7a4" opacity=".8"/><circle cx="23" cy="0" r="105" fill="#b79a6c"/></g>';
+   s+=txt(1220,2050,'Для флаконов','item')+txt(1220,2180,p.space,'num')+txt(1220,2380,'Силуэт для ориентира','tiny');
+   return s+'</svg>';
+  }
+ }else{
+ s+=rr(u,v,f,g,'#cdc7bb',20)+rr(u+30,v+48,f-60,g-96,'white',56)+rr(u+55,v+80,f-110,g-160,'#eef2f1',50)+'<circle cx="'+(u+f/2)+'" cy="'+(v+g/2)+'" r="20" fill="#798888"/>';
+ s+='<g transform="translate('+(u+f/2)+' '+(v+g/2)+') rotate('+(base?0:-90)+')">'+txt(0,87,'Раковина','tiny')+'</g>';
+ }
+ if(!loading||print){
+  s+=rr(...o,w,d,'#d2e3dd',21,'#88a99a')+line('M'+p.route.map(([a,b])=>(a+w/2)+' '+(b+d/2)).join('L'),base?'#ba5635':'#1e8177',15,'40 19');
+  if(!base){
+   for(const [a,b] of p.route.slice(1))s+=rr(a,b,w,d,'#338c7d10',18,'#548f81',6);
+   s+=line('M1150 1940l55 75 55 -75','#1e8177',15);
+  }
+ }
+ if(loading&&!base&&!print&&t>.92){
+  let [i,n]=p.person;
+  s+='<g transform="translate('+i+' '+n+') rotate('+(turn?0:-90)+')"><ellipse rx="199" ry="240" fill="#dac7a4" opacity=".77"/><circle cx="22" cy="0" r="112" fill="#b79a6c"/><circle cx="145" cy="-147" r="40" fill="#b79a6c"/><circle cx="145" cy="147" r="40" fill="#b79a6c"/></g>';
+ }
+ s+=rr(x,y,w,d,'#24665e',27,'#154b44',7)+txt(x+w/2,y+d/2-5,'Машина','white')+'<g transform="translate('+(x+w/2)+' '+(y+d/2+71)+') scale(.82)">'+txt(0,0,base?'590 × 516':'600 × 550','white')+'</g>';
+ let angle=loading?p.angle*t:0;let offset=base?98:107;
+ s+='<g transform="translate('+(turn?x:x+offset)+' '+(turn?y+offset:y+d)+') rotate('+(turn?90:0)+')">';
+ if(loading)s+=line('M386 0 A386 386 0 0 1 '+386*Math.cos(angle*Math.PI/180)+' '+386*Math.sin(angle*Math.PI/180),'#a0663f',7,'18 10');
+ s+='<g transform="rotate('+angle+')">'+rr(0,-25,386,25,'#d78640',9,'#89512c',5)+'</g></g>';
+ if(base){s+=line('M50 892.5H665','#b04b34',10,'24 9')+txt(1065,954,'Упор','num')}
+ if(loading&&!print){
+  if(!base)s+=txt(1230,2130,'Люк · '+Math.round(angle)+'°','num')+txt(1205,2285,t>.92?'Силуэт для ориентира':'Примерка открытия','item');
+  else s+=txt(1205,2100,'Ход ограничен','num')+txt(1205,2235,'Люк · '+Math.round(angle)+'°','item');
+ }
+ return s+'</svg>';
+}
+let key=Object.hasOwn(data,location.hash.slice(1))?location.hash.slice(1):'behind',mode='top',frame;
+function show(){
+ const p=data[key],t=+$('pos').value/100;
+ $('graphic').innerHTML=plan(key,mode,t);
+ $('status').textContent=mode==='top'?p.approachNote:mode==='hatch'?'Открытие люка на '+Math.round(t*p.angle)+'°. Оранжевым показана створка.':key==='base'?'Прямой ход '+Math.round(p.front*t)+' мм из необходимых 516 мм.':(p.side&&t<.4?'Сначала выдвигаем из ниши.':'Через проём в коридор.')+'  '+Math.round(t*100)+'% пути';
+}
+function stop(){cancelAnimationFrame(frame);$('run').textContent='Показать'}
+function select(){
+ stop();
+ const opt=data[key];
+ if(!opt.basin&&mode==='top')mode='hatch';
+ $('surface').hidden=!opt.basin;$('row').hidden=mode==='top';$('hero').hidden=!opt.basin;
+ $('hero').innerHTML=opt.basin?'<a href="'+opt.photo+'.jpg"><img alt="'+opt.title+' · эскиз узла" src="'+opt.photo+'.jpg"></a><div><small>BLENDER · ФРАГМЕНТ ЭСКИЗА</small><h2>'+opt.title+'</h2><div class="fig">'+opt.counter+'</div><p class="tray">'+opt.space+' для флаконов</p><p>'+opt.concept+'</p><p>Чаша 400 × 315 мм. Тёплая подсветка зеркала. На рендере показан мебельный узел, вся расстановка — ниже.</p></div>':'';
+ $('pos').value=mode==='hatch'?100:0;show();
+ document.querySelectorAll('button[data-v],button[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===key||b.dataset.m===mode)));
+ const p=data[key];$('info').innerHTML='<small>'+(key==='base'?'ИСХОДНАЯ МОДЕЛЬ':'ПРИМЕРКА · НЕ УТВЕРЖДЕНО')+'</small><h2>'+p.title+'</h2><div class="fig">'+p.front.toLocaleString('ru')+' мм</div><div id="fact">от закрытого люка до '+(key==='direct'?'плоскости входа':'унитаза')+'</div><p>'+p.how+'</p><hr><b>Как вынуть машинку</b><p>'+p.move+'</p><b>Что ограничивает выбор</b><p>'+p.risk+'</p>';
+}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{key=b.dataset.v;mode=data[key].basin?'top':'hatch';if(location.protocol.startsWith('http'))history.replaceState(null,'','#'+key);select()});
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;select()});
+$('pos').oninput=()=>{stop();show()};
+$('run').onclick=()=>{
+ if($('run').textContent==='Пауза'){stop();return}
+ if(+$('pos').value>=100)$('pos').value=0;
+ const from=+$('pos').value,start=performance.now();
+ function step(now){$('pos').value=Math.min(100,from+Math.max(0,now-start)/(mode==='move'?48:24));show();if(+$('pos').value<100)frame=requestAnimationFrame(step);else stop()}
+ $('run').textContent='Пауза';frame=requestAnimationFrame(step)
+};
+$('paper').innerHTML=Object.entries(data).map(([k,p])=>(p.photo?'<section><small>СВЕТЛЫЙ ГРАФИТ · ВАРИАНТ УЗЛА · ЭСКИЗ</small><h2>'+p.title+'</h2><img src="'+p.photo+'.jpg" alt=""><div class="cap">'+plan(k,'top',1)+'</div><h2>'+p.counter+'</h2><p><b>Площадка для флаконов '+p.space+'.</b> '+p.concept+'</p><p>Чаша 400 × 315 мм. '+p.approachNote+'</p><p>Самостоятельный эскиз узла в Blender. Привязка монтажа, защита от влаги и нагрузка на опоры не подтверждены.</p></section>':'')+'<section><small>СВЕТЛЫЙ ГРАФИТ · САНУЗЕЛ · ЭСКИЗ · НЕ ДЛЯ МОНТАЖА</small><h2>'+p.title+'</h2>'+plan(k,'hatch',1,true)+'<p><b>'+p.front.toLocaleString('ru')+' мм перед люком.</b> '+p.how+'</p><p>'+p.move+' '+p.risk+'</p><small>Размеры в мм. Для примерки принята машинка 600 × 550 мм, в исходном плане 590 × 516. Проверить чистовую глубину, проём, канализацию и электрозоны. Для выноса люк закрыть. Контуры на пути показывают габарит корпуса.</small></section>').join('');
+select()
+</script></body></html>

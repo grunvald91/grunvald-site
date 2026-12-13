@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e201f">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Светлый графит · мебель и свет в 3D</title>
+  <link rel="stylesheet" href="./ui.css?v=diag">
+  <script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js","three/addons/":"./vendor/examples/jsm/"}}</script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 11h7m4 0h7M12 3v5m0 7v6"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M4 21h16M6 21V4h12v17M14.5 13h.1"/></symbol>
+  <symbol id="i-kitchen" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 11h16m-8 0v9m-4-12h.1m3.9 0h.1m3.9 0h.1"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3 13h18v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM7 19l-1 2m11-2 1 2M5 13V6a3 3 0 1 1 6 0v1"/></symbol>
+  <symbol id="i-hall" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM12 4v16m-3-9v2m6-2v2"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="8.5" r="1.3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5m-9 5v8"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12m-6-6v12"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5m-1-5V5m0 6h6"/></symbol>
+</svg>
+<main>
+  <header class="mast">
+    <div><p class="kicker">06.2 &nbsp; / &nbsp; Мебель и свет</p><h1>Светлый графит</h1></div>
+    <nav><a download href="tour-offline.zip">Скачать тур · 16 МБ</a><a href="06/angle.html">Санузел 45°</a><a href="#gallery">Сравнение</a><a href="06/drawings.html">Чертежи</a><a href="#project">Смета</a><a href="06/review.html">Отчёт</a></nav>
+  </header>
+  <section class="viewer" aria-label="Интерактивный просмотр квартиры">
+    <div id="workspace6"><button id="tourMode" aria-pressed="true">Интерьер и свет</button><button id="furnMode" aria-pressed="false">Мебель · 13 изделий</button></div>
+    <div id="pick6" hidden><label>Изделие<select id="product"></select></label><button class="action" id="where6"></button></div>
+    <nav id="view-buttons" aria-label="Ракурс" class="tabs">
+      <button type="button" data-view="whole" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Вся квартира</span></button>
+      <button type="button" data-view="cut" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-plan"/></svg><span>План со срезом</span></button>
+      <button type="button" data-view="room" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-plan"/></svg><span>Комната сверху</span></button>
+      <button type="button" data-view="entry" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg><span>Гостиная</span></button>
+      <button type="button" data-view="bed" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span>Спальня</span></button>
+      <button type="button" data-view="kitchen" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-kitchen"/></svg><span>Кухня</span></button>
+      <button type="button" data-view="wet" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-bath"/></svg><span>Санузел</span></button>
+      <button type="button" data-view="hall" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-hall"/></svg><span>Коридор</span></button>
+    </nav>
+<div class="workshop"><div class="model">    <div id="stage" class="stage">
+      <img id="photo" src="graphite/whole.jpg?v=diag" alt="Общий вид квартиры">
+      <span id="status" role="status" aria-live="polite">Загружаю 3D-модель…</span>
+      <div id="labels"></div><canvas id="drawing" hidden aria-hidden="true"></canvas>
+    </div>
+      <div id="rightControls" class="controls" aria-label="Управление видом" hidden>
+        <div class="dock" role="group" aria-label="Масштаб и ракурс">
+          <button type="button" id="minus" aria-label="Отдалить" title="Отдалить"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <button type="button" id="plus" aria-label="Приблизить" title="Приблизить"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <button type="button" id="reset" aria-label="Вернуть исходный ракурс" title="Вернуть исходный ракурс"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+        </div>
+        <button type="button" class="scene-action" id="slideDoor" hidden aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-hall"/></svg><span id="slideLabel">Сдвинуть дверь</span></button>
+        <button type="button" class="scene-action" id="showerDoor" hidden aria-pressed="false" aria-label="Открыть дверь душа"><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg><span>Дверь душа</span></button>
+      </div>
+</div>
+<aside id="joinery" hidden>
+ <p class="kicker">Сборка &nbsp; / &nbsp; Габарит XYZ</p>
+ <strong id="dimensions"></strong>
+ <div class="read6"><span>Хранение<b id="capacity"></b></span><span>Своя сборка<b id="money"></b></span></div>
+ <div id="motion6"><select id="movement" aria-label="Выбор створки или ящика"></select>
+ <div class="row6"><button class="action" id="openPart">Открыть</button><input id="travel" type="range" min="0" max="100" step="1" value="0" aria-label="Открывание"><output id="percent"></output></div></div>
+ <div id="hint6"></div>
+ <select id="scope6" aria-label="Состав модели"><option value="one">Одно изделие</option><option value="set">Комплект в зоне</option><option value="all">Вся мебель на плане</option></select>
+ <div class="checks6"><label><input id="peel" type="checkbox"> Снять фасады</label><label><input id="wires" type="checkbox" checked> Технические отсеки</label></div>
+ <a id="sheet6" class="action">Чертёж и деталировка</a>
+ <p id="comment6"></p>
+</aside>
+<aside id="studio">
+    <p class="kicker">Концепция</p>
+    <div id="forms">
+     <button data-form="A"><b>A</b> Геометрия<small>Прямые потолочные линии</small></button>
+     <button data-form="B"><b>B</b> Отражение<small>Скрытый свет по периметру</small></button>
+     <button data-form="C" aria-pressed="true"><b>C</b> Баланс<small>Рабочий свет и мягкие акценты</small></button><button data-form="E"><b>E</b> C-Economy<small>4 блока питания · экономия 50,5%</small></button>
+    </div>
+    <p class="kicker">Сценарий</p>
+    <div id="scenes"><button data-scene="0">День</button><button data-scene="1">Работа</button><button data-scene="2">Вечер</button><button data-scene="3">Кино</button><button data-scene="4">Ночь</button><button data-scene="5">Готовка</button><button data-scene="6">Уборка</button></div>
+    <div class="reading"><span id="illumination"></span><span id="watts"></span></div>
+    </aside></div>    <div class="scene-footer">
+      <div class="help"><b id="modeTitle">Вся квартира</b><span id="hint">Один палец поворачивает, два сдвигают. Щипок меняет масштаб.</span></div>
+      <div class="extras">
+        <button type="button" class="action" id="additional" aria-pressed="false" hidden></button>
+        <button type="button" class="action" id="power" aria-pressed="true" hidden>Подсветка</button>
+        <button type="button" class="action" id="fixtureDetail" aria-pressed="false" hidden>Мойка крупно</button>
+        <button type="button" class="action" id="wcDetail" aria-pressed="false" hidden>Унитаз крупно</button>
+        <button type="button" class="action" id="lightDetail" aria-pressed="false" hidden>Свет крупно</button>
+        <button type="button" class="action" id="viewToggle" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg><span id="viewLabel">Сравнить с рендером</span></button>
+      </div>
+    </div>
+
+    <details class="tune"><summary>Яркость по группам</summary><div id="groups"></div>
+    <button class="action" id="restoreLight">Вернуть настройки сценария</button></details>
+        <div class="systems">
+      <label>Слой<select id="layer">
+        <option value="interior">Интерьер</option><option value="power">Электрика</option><option value="water">Водоснабжение</option><option value="waste">Канализация</option><option value="gas">Газоснабжение</option><option value="air">Вентиляция</option><option value="light">Освещение</option><option value="smart">Умный дом</option><option value="all">Все коммуникации</option>
+      </select></label>
+      <label>Осмотр<select id="service">
+        <option value="">Выбрать узел</option><option value="boiler">Бойлер</option><option value="manifold">Арматура ХВС</option><option value="valve">Кран газа</option><option value="panel">Электрощит</option><option value="network">Сетевой шкаф</option>
+      </select></label>
+      <button id="openTech" class="action" type="button">Открыть шкафы</button>
+    </div>
+    <div id="info" hidden>
+      <select aria-label="Точка на плане" id="device"></select>
+      <div id="summary" aria-live="polite"></div>
+      <div id="legend">Пунктир показывает связи, золотые отрезки — световые линии. Синий — ХВС, красный — вода из бака. Привязки условны. Отводы в санузле требуют замера стояка, отметок и уклонов. Все точки доступны на плане со срезом.</div>
+    </div>
+  </section>
+  <div id="notice6" hidden>Размеры и цены относятся к выбранному изделию. В комплекте и на плане движение действует только на него. На плане показаны 13 изделий без остальной обстановки. Поверните одним пальцем, сдвиньте двумя или измените масштаб щипком. Бирюзовые объёмы показывают инженерные резервы. Размеры предварительные. НЕ ДЛЯ ИЗГОТОВЛЕНИЯ.</div>
+  <div class="simulation"><label>Сценарии · демонстрация на плане<select id="demo"><option value="">Без сценария</option></select></label><p id="event" aria-live="polite"></p></div>
+  <section id="gallery">
+    <p class="kicker">Blender Cycles &nbsp; / &nbsp; Одна камера, одинаковая экспозиция</p>
+    <h2>Вечер в квартире</h2>
+    <div class="choices"><button data-shot="entry">Гостиная</button><button data-shot="bed">Спальня</button><button data-shot="kitchen">Кухня</button><button data-shot="wet">Санузел</button><button data-shot="hall">Коридор</button></div>
+    <div class="pictures" id="comparison"></div>
+    <h2>Мебель изнутри</h2>
+    <div class="pictures" id="pieces6"></div>
+    <h2>Баланс в деталях</h2>
+    <div class="pictures" id="details"></div>
+    <dialog id="zoom"><form method="dialog"><button class="action">Закрыть ×</button></form><img alt=""><p></p></dialog>
+  </section>
+  <section id="project">
+    <p class="kicker">06 &nbsp; / &nbsp; Комплект проекта</p>
+    <h2>Санузел · 45°</h2>
+    <p>Выбран сдвиг инсталляции на 24 см к раковине. Слева от входа душевая 85 × 80 см со скосом, справа столешница 140 см над машиной и тумбой. Проём сохранён. Размеры и монтаж требуют проверки.</p>
+    <div class="links6"><a class="action" href="06/angle.html">План и сравнение</a><a class="action" href="?view=wet&amp;detail=wc">Унитаз в 3D</a><a class="action" href="?view=wet&amp;item=WET">Вынос машины</a><a class="action" href="06/diagonal.zip">Blender 06.2</a></div>
+    <h2>Архив расчётов 06.1</h2>
+    <p>Размеры, раскрой, сметы и инженерные планы санузла ниже относятся к предыдущей расстановке. Стоимость новой тумбы, стекла, инсталляции и освещения предстоит уточнить.</p>
+    <div class="links6"><a class="action" href="06/drawings.html">13 чертежей и сборка</a><a class="action" href="06/cutting.html">Карты раскроя</a><a class="action" href="06/estimate-draft.xlsx">Ведомость и смета XLSX</a><a class="action" href="06/review.html">Проверки и цены</a><a class="action" href="06/stage6-draft.zip">Архив 06.1</a></div>
+    <h2>Освещение</h2>
+    <div id="prices"><article><span>E · C-Economy</span><strong>6 055,92 BYN</strong><small>С работами · 19,76 м линий</small></article><article><span>A · Геометрия</span><strong>11 390,76 BYN</strong><small>41,5 м линий · 522,9 Вт от сети</small></article><article><span>B · Отражение</span><strong>12 813,86 BYN</strong><small>56,38 м линий · 653,7 Вт от сети</small></article><article><span>C · Баланс</span><strong>12 239,22 BYN</strong><small>51,63 м линий · 588,5 Вт от сети</small></article></div>
+    <p>Все четыре варианта включают работы. Высота потолка 2,55 м. Тёплый свет 3000 К, настольная лампа E — 4500 К. В туре показан визуальный эффект, расчёт освещённости приведён в ведомости.</p>
+    <nav><a class="action" href="report.html">Расчёты A–C</a> <a class="action" href="lighting.xlsx">Смета A–C</a> <a class="action" href="plans.html">Планы инженерии 4.2 и A–C</a> <a class="action" href="06/stage6-draft.zip">Архив Blender 06.1</a></nav>
+  </section>
+  <div class="below">
+    <article><p class="small-caps">Проект</p><h2>Что в этой версии</h2><p>Спальня за дымчатым стеклом, Г-образная кухня, совмещённый санузел и шкаф-купе. В жилой комнате и коридоре тёплые линии на потолке, на кухне подсвечена столешница, в санузле зеркало и тумба. Балкон пока черновой.</p></article>
+    <article><p class="small-caps">Размеры и стороны</p><h2>План жилой комнаты</h2><p>На плане кровать внизу, вход слева, окно и диван справа. В режиме «Вся квартира» видны стены на полную высоту, окна и все шкафы. В режимах «План со срезом» и «Комната сверху» стены понижены, верхние секции скрыты. Проём комнаты показан на участке 4,64–5,58 м по оси плана, привязка предварительная.</p><a class="action plan-link" href="#view-buttons"><svg class="icon" aria-hidden="true"><use href="#i-plan"/></svg><span>К модели</span></a></article>
+  </div>
+  <details class="notes"><summary>Замеры и предварительные решения</summary>
+  <p>Центральной горячей воды нет. Примерка бака над инсталляцией условна. Пунктир показывает только связи. Нет подтверждённых мест стояков, вводов, каналов или газового крана. В режиме осмотра технические двери распахнуты, съёмные панели сняты.</p>
+  <p>Замер верха подоконника составляет 79 см от пола. Рабочая поверхность показана на той же отметке. Их разделяет пенал холодильника. Глубину откоса, зазоры рамы и пенала, открывание створки и удобство рабочей высоты нужно проверить на месте. Для размеров 167 и 66 см у входа ещё предстоит уточнить точки отсчёта.</p>
+  <p>Потолок принят 2,55 м, низ верхних шкафов 1,65 м. Высота вытяжки зависит от выбранной техники. Между стенами балконного проёма 72 см, внутренний замер балкона 59 см. Выход из коридора.</p>
+  <p>Остальные размеры и монтажные узлы предварительные. Перенос проёма, совмещение санузла, газ, вентиляция, электрика, гидроизоляция, крепления и сервисные зазоры требуют проверки. Это визуализация, не рабочие чертежи.</p></details>
+  <noscript><p>Для интерактивного режима нужен JavaScript. <a class="action" href="graphite/concept.jpg">Посмотреть лист концепции</a></p></noscript>
+</main>
+<script type="module" src="./viewer.js?v=diag"></script>
+</body></html>
