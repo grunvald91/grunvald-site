@@ -1,3 +1,4 @@
+import {} from './sections.js?v=rev70';
 import {setupAir,infoAir,drawAir} from './climate.js?v=rev64';
 import {book as fittings} from './catalog.js?v=rev64';
 import {createJoinery} from './joinery.js?v=rev64';
@@ -7,7 +8,7 @@ import {infrastructure} from './services.js?v=rev64';
 import {data as systems} from './systems.js?v=rev64';
 let engineering, layer='interior', opened=false, focusId='';
 import {addContact} from './ambient.js?v=rev64';
-import {finish,lit} from './finish.js?v=rev64';
+import {finish,lit} from './finish.js?v=rev70';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -780,7 +781,7 @@ if(interfaceOn){
 }
 function pct(k){return levels[k]??(form==='E'&&spec.economy[k]||spec.groups[k].levels)[scenario]}
 const presetKeys=['day','work','evening','cinema','night','cook','clean'];
-let form=Object.hasOwn(spec.variants,query.get('form'))?query.get('form'):'C';
+let form=Object.hasOwn(spec.variants,query.get('form'))?query.get('form'):'E';
 let scenario=presetKeys.indexOf(query.get('scene'));
 if(scenario<0)scenario=2;
 let levels={},lighting;

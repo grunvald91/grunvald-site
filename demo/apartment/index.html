@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#1e201f">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <title>Светлый графит · мебель и свет в 3D</title>
-  <link rel="stylesheet" href="./ui.css?v=rev64">
+  <title>Светлый графит · 07.0 · отделка и свет в 3D</title>
+  <link rel="stylesheet" href="./ui.css?v=rev70">
   <script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js","three/addons/":"./vendor/examples/jsm/"}}</script>
 </head>
 <body>
@@ -29,8 +29,8 @@
 </svg>
 <main>
   <header class="mast">
-    <div><p class="kicker">06.4 &nbsp; / &nbsp; Воздух и свет</p><h1>Светлый графит</h1></div>
-    <nav><a href="climate.html">Микроклимат</a><a href="06/angle.html">Санузел 45°</a><a href="#gallery">Сравнение</a><a href="06/drawings.html">Чертежи</a><a href="#project">Смета</a><a href="climate.html#norm">Нормы</a></nav>
+    <div><p class="kicker">07.0 &nbsp; / &nbsp; Материалы и отделка</p><h1>Светлый графит</h1></div>
+    <nav><button class="action" id="open7">Слои в 3D</button><a href="finishes.html">Отделка и смета</a><a href="climate.html">Микроклимат</a><a href="06/angle.html">Санузел 45°</a><a href="#gallery">Сравнение</a><a href="06/drawings.html">Чертежи</a><a href="#project">Смета</a><a href="climate.html#norm">Нормы</a></nav>
   </header>
   <section class="viewer" aria-label="Интерактивный просмотр квартиры">
     <div id="workspace6"><button id="tourMode" aria-pressed="true">Интерьер и свет</button><button id="furnMode" aria-pressed="false">Мебель · 13 изделий</button></div>
@@ -127,7 +127,10 @@
     <dialog id="zoom"><form method="dialog"><button class="action">Закрыть ×</button></form><img alt=""><p></p></dialog>
   </section>
   <section id="project">
-    <p class="kicker">06.4 &nbsp; / &nbsp; Комплект проекта</p>
+    <p class="kicker">07.0 &nbsp; / &nbsp; Комплект проекта</p>
+    <h2>Отделка · вариант B</h2>
+    <p>Ламинат в жилой, матовый камень в проходных зонах, окраска потолка. В слое «Примерка» пересчитаны габариты. Интерьер, фото и раскрой 06.4 остаются исходной схемой. До обмера не изготавливать.</p>
+    <div class="links6"><a class="action" href="finishes.html">Решения и замеры</a><a class="action" href="finishes.xlsx">Смета отделки XLSX</a><a class="action" href="?section=fit">Примерка мебели</a></div>
     <h2>Вентиляция и микроклимат</h2>
     <p>Плановые доплаты к полной смете ABC составляют 1 088, 4 344 или 10 338 BYN. До выбора оборудования проверьте приток и вытяжку на месте.</p>
     <div class="links6"><a class="action" href="climate.xlsx">Сравнительная смета XLSX</a><a class="action" href="climate.html#cost">Состав расходов</a><a class="action" href="survey64.html">Журнал замеров</a><a class="action" href="checks64.txt">Протокол проверок</a></div>
@@ -137,7 +140,7 @@
     <h2>13 изделий · 06.4</h2>
     <p>Своя сборка 14 694,95 BYN. Изготовление под ключ 18 777–30 701 BYN. Свет, инженерия и сантехника отдельно в сводной смете. Все размеры до обмера предварительные.</p>
     <div class="links6"><a class="action" href="06/drawings.html">13 чертежей и сборка</a><a class="action" href="06/cutting.html">Карты раскроя</a><a class="action" href="06/estimate-draft.xlsx">Ведомость и смета XLSX</a><a class="action" href="06/review.html">Проверки и цены</a></div>
-    <div class="links6" id="downloads"><a class="action" download href="tour-offline.zip">Тур одним HTML · ZIP</a><a class="action" download href="graphite-06.4-offline.zip">Тур, расчёты и журнал · ZIP</a></div>
+    <div class="links6" id="downloads"><a class="action" download href="tour-offline.zip">Тур одним HTML · ZIP</a><a class="action" download href="graphite-07.0-offline.zip">Тур, расчёты и журнал · ZIP</a></div>
     <h2>Освещение</h2>
     <div class="links6"><a class="action" href="06/review.html">C-Economy · 6 064,12 BYN</a><a class="action" href="06/survey.html#calc">Проверить поддон</a></div>
     <p>20,213 м профиля, четыре блока питания. Свет зеркала в экономичном варианте сосредоточен над раковиной. Освещённость рассчитана отдельно от рендеров.</p>
@@ -155,5 +158,12 @@
   <p>Остальные размеры и монтажные узлы предварительные. Перенос проёма, совмещение санузла, газ, вентиляция, электрика, гидроизоляция, крепления и сервисные зазоры требуют проверки. Это визуализация, не рабочие чертежи.</p></details>
   <noscript><p>Для интерактивного режима нужен JavaScript. <a class="action" href="graphite/concept.jpg">Посмотреть лист концепции</a></p></noscript>
 </main>
-<script type="module" src="./viewer.js?v=rev64"></script>
+<dialog id="sections" aria-label="Конструктивные слои">
+<header><div><small>07.0　 /　 ВАРИАНТ B　 /　 ЭСКИЗ</small><br><b id="height7"></b></div><button id="close7" class="action">Закрыть</button></header>
+<div class="select7"><select id="zone7" aria-label="Помещение"><option value="8">Жилая</option><option value="1">Коридор</option><option value="4">Кухня</option><option value="W">Санузел</option></select>
+<select id="surface7" aria-label="Поверхность"><option value="floor">Пол</option><option value="wall">Стена</option><option value="ceiling">Потолок</option><option value="fit">Примерка</option></select>
+<label>Разнести <input id="space7" type="range" min="0" max="48" value="28"></label></div>
+<div class="detail7"><div id="canvas7"></div><div id="info7"></div></div>
+<small>Вращайте мышью или пальцем. Колесо и щипок меняют масштаб.</small></dialog>
+<script type="module" src="./viewer.js?v=rev70"></script>
 </body></html>

@@ -272,3 +272,19 @@ body.inspection :is(.tabs,.scene-footer,.tune,.simulation,.systems,#info,#studio
 #air64 select{font:inherit;background:#234843;color:white;padding:6px;border-radius:6px}
 #legend64 span{white-space:nowrap;margin-right:8px;font-weight:600}
 body.inspection :is(#air64,.airnav){display:none}
+#sections{--ink:#21332b;color:#21332b;border:0;border-radius:20px;background:#faf9f4;width:min(930px,96vw);padding:clamp(12px,3vw,26px);max-height:92dvh}
+#sections::backdrop{background:#152921b8}
+#sections header,#sections .select7,.band7{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#sections header{margin-bottom:14px}
+#sections .select7{flex-wrap:wrap;justify-content:start}
+#sections select{padding:9px;border-radius:9px;font:inherit;max-width:100%;border:1px solid #b6c4bd;background:white;color:inherit}
+#sections .detail7{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;margin-top:12px}
+#canvas7{min-width:0;height:min(46vh,380px);border-radius:14px;overflow:hidden}
+#info7{font-size:15px}
+.band7{margin:10px 0;border-bottom:1px solid #d5dad6;padding-bottom:7px}
+.band7 i{width:17px;height:17px;border-radius:50%;border:1px solid #9996}
+.band7 strong{margin-left:auto;white-space:nowrap}
+#open7{background:#245448;color:white}
+@media(max-width:680px){#sections .detail7{grid-template-columns:1fr;gap:10px}#canvas7{height:28dvh}#sections select{font-size:14px}.band7{margin:5px 0}}
+#sections select,#sections small,#sections label,#sections b,#info7,#info7 p{color:#21332b}
+#sections{color-scheme:light}

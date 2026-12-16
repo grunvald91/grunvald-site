@@ -49,7 +49,7 @@ function install(m,room,kind){
   ${kind==='stone'?`
     float t=.57*noise2(uvSite*4.)+.27*noise2(uvSite*16.)+.16*noise2(uvSite*77.);
     base*=.91+.18*t;
-    vec2 grid=uvSite/vec2(1.2,.6);
+    vec2 grid=uvSite/vec2(.6,.3);
     vec2 gap=abs(fract(grid+.5)-.5)/max(fwidth(grid),vec2(.0001));
     base*=1.-.155*(1.-smoothstep(.0,.85,min(gap.x,gap.y)));`:''}
   ${kind==='frost'?`
@@ -83,6 +83,7 @@ export function finish(scene,room,led){
   else if(room==='hall'&&n==='Раздвижная створка'&&3.1-o.position.x<5.55){kind='mirror';m=shade(0x9a9a94);}
   else if(/Private smoked/.test(n)){m=shade(0x958f88);kind='frost';}
   else if(/Мойка · открытая|Встроенная симметричная чаша/i.test(n)){kind='sink';m=shade(room==='bath'?0xfaf8f1:0x9c9b96);m.userData.smoothPreview=true;}
+  else if((room==='kitchen'&&/^Oak (floor )?board/i.test(n))||/^Hall floor/i.test(n)){kind='stone';m=shade(0xc8c5bd);}
   else if(/^(Сплошная облицовка|Кухонный фартук|Фартук за мойкой|Stone floor tile)/i.test(n)||room==='bath'&&/^(Rear|Left|Right) wall/.test(n)){kind='stone';m=shade(0xd7d3cc);}
   else if(/^(Шов плитки|Горизонтальный шов плитки|Вертикальный шов плитки|Линия подсветки)/i.test(n)){o.visible=false;return;}
   else if(/^(Ceiling|Rear wall|West wall|East wall|Entry end wall|Wall at doorway|Dining wall|Exterior wall|Window lintel|Window sill wall|Window underwall|Door lintel|Hall surveyed shell)/.test(n))m=shade(0xe4e1db);
