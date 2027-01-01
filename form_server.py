@@ -3,6 +3,7 @@ import os
 import time
 from collections import defaultdict
 from contextlib import asynccontextmanager
+from urllib.parse import urlsplit
 
 import httpx
 from dotenv import load_dotenv
@@ -13,7 +14,7 @@ from pydantic import BaseModel, field_validator
 load_dotenv()
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
-OWNER_CHAT_ID = os.getenv("OWNER_CHAT_ID", "437862772")
+OWNER_CHAT_ID = os.getenv("OWNER_CHAT_ID", "")
 ALLOWED_ORIGIN = os.getenv("ALLOWED_ORIGIN", "https://grunvald.qzz.io")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -43,7 +44,7 @@ app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[ALLOWED_ORIGIN, "http://localhost"],
+    allow_origins=[ALLOWED_ORIGIN],
     allow_methods=["POST", "GET"],
     allow_headers=["Content-Type"],
 )
@@ -90,8 +91,27 @@ async def health():
     return {"status": "ok"}
 
 
+def telegram_client():
+    """Dedicated Telegram CONNECT relay; no ambient proxy or redirect."""
+    proxy = os.getenv("TELEGRAM_HTTP_PROXY", "").strip()
+    if proxy:
+        try:
+            p = urlsplit(proxy)
+            if (p.scheme != "http" or not p.hostname or p.port is None
+                    or not 1 <= p.port <= 65535 or p.path not in ("", "/")
+                    or p.query or p.fragment or bool(p.username) != bool(p.password)):
+                raise ValueError
+        except ValueError:
+            raise ValueError("Invalid Telegram HTTP relay configuration") from None
+    return httpx.AsyncClient(timeout=10.0, proxy=proxy or None, trust_env=False, follow_redirects=False)
+
+
 @app.post("/api/contact")
 async def contact(request: Request, form: ContactForm):
+    if request.headers.get("Origin") != ALLOWED_ORIGIN:
+        raise HTTPException(status_code=403, detail="Origin not allowed")
+    if not BOT_TOKEN or not OWNER_CHAT_ID:
+        raise HTTPException(status_code=503, detail="Notification not configured")
     ip = request.client.host if request.client else "unknown"
     if not check_rate_limit(ip):
         raise HTTPException(status_code=429, detail="Too many requests")
@@ -107,12 +127,15 @@ async def contact(request: Request, form: ContactForm):
     payload = {"chat_id": OWNER_CHAT_ID, "text": text}
 
     try:
-        async with httpx.AsyncClient(timeout=10.0) as client:
+        async with telegram_client() as client:
             resp = await client.post(url, json=payload)
             resp.raise_for_status()
-        logger.info("Telegram notification sent for %s", form.name)
+            result = resp.json()
+            if not isinstance(result, dict) or result.get("ok") is not True:
+                raise ValueError("Telegram did not confirm delivery")
+        logger.info("Telegram notification delivered")
     except Exception as exc:
-        logger.error("Failed to send Telegram notification: %s", exc)
+        logger.error("Telegram notification failed (%s)", type(exc).__name__)
         raise HTTPException(status_code=500, detail="Failed to deliver notification")
 
     return {"ok": True}
